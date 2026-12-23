@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="UTF-8">
+<meta name="description" content="大運河と硝子塔を囲む水路。マルベラの街割りの変化を同じ視点から見比べる。">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="./ui/tower.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>マルベラの街割りを比べる　｜　硝子塔とマルベラ</title>
+<style>
+*{box-sizing:border-box}html{color:#f0ebde;background:#0d2325;font-family:"Yu Gothic UI",Meiryo,sans-serif}body{margin:0}a,button{color:inherit;font:inherit}button{background:none;border:0;cursor:pointer;padding:0}a{text-decoration:none}button:focus-visible,a:focus-visible,.split:focus-visible{outline:2px solid #ffe2a0;outline-offset:4px}
+main{width:min(96vw,1520px);margin:0 auto;padding:clamp(14px,2vw,32px) 0}header,footer,nav,.bar,.links{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:0 0 clamp(13px,1.5vw,22px);border-bottom:1px solid #52605a}header div{display:flex;align-items:baseline;gap:24px}h1,h2{font-family:"Yu Mincho","BIZ UDPMincho",serif;font-weight:500;letter-spacing:.055em;margin:0;color:#fffaf1;line-height:1.5}h1{font-size:clamp(23px,2vw,34px)}header small{font:13px Georgia,serif;letter-spacing:.21em;color:#dabc80}header a,footer a{font-size:14px;color:#e9d3a2;padding:7px 0;white-space:nowrap}a:hover{color:white;text-decoration:underline;text-underline-offset:4px}
+article{display:grid;grid-template-columns:minmax(0,1fr) clamp(229px,21vw,312px);gap:clamp(14px,2.4vw,38px);margin:clamp(14px,2vw,29px) auto 0;align-items:center}
+figure{margin:auto;min-width:0;width:min(100%,calc(127vh - 150px))} .split{position:relative;margin:auto;overflow:hidden;aspect-ratio:3/2;max-width:min(100%,calc(125vh - 135px));width:100%;background:#071718;touch-action:none;user-select:none;cursor:ew-resize;--x:44%}
+img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+#old{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.line{height:100%;width:2px;position:absolute;left:var(--x);top:0;background:#fff3d1;box-shadow:0 1px 6px #192e30aa;transform:translateX(-1px)}
+.line b{display:flex;white-space:nowrap;align-items:center;justify-content:center;position:absolute;top:50%;width:46px;height:46px;border-radius:100%;background:#142e2eee;border:1.5px solid #fff3d1;transform:translate(-50%,-50%);font:22px/1 Georgia,serif;color:#ffecbc;letter-spacing:1px;box-shadow:0 3px 11px #0004}
+.tag{position:absolute;top:14px;display:flex;align-items:center;font-size:13px;letter-spacing:.09em;background:#0a2122db;padding:6px 12px 7px;color:#fff;pointer-events:none;border-left:2px solid #e6d0a3}
+#earlier{left:14px}#later{right:14px;background:#f8f2dfec;color:#142e2e;border-left:2px solid #83552e}
+[hidden]{display:none!important} .busy{background:#0f2928cf;color:#fff;padding:8px 20px;position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:14px}
+.bar{margin:14px 0 0;font-size:14px;line-height:1.7;color:#becac4} .bar div{display:flex;align-items:center;gap:0;border:1px solid #576962}
+.bar button{padding:5px 16px;min-height:34px} .bar button+button{border-left:1px solid #576962}.bar button:hover,nav button:hover{color:#fff1cc;background:#244142} .bar [aria-pressed=true]{background:#f1dfb8;color:#122c2e}
+aside{display:grid;gap:22px}aside p{font-size:15px;line-height:1.99;margin:9px 0;letter-spacing:.028em;color:#d2ddd5;min-height:6em}
+h2{font-size:clamp(21px,1.72vw,27px)}aside small{display:block;font:13px Georgia,serif;letter-spacing:.15em;margin-bottom:10px;color:#dabb7c}
+nav{flex-direction:column;gap:0;align-items:stretch}nav button{display:flex;align-items:center;text-align:left;padding:14px 5px;line-height:1.45;font-size:15px;gap:16px;border-top:1px solid #40595a}
+nav b{font:italic 17px Georgia;color:#d9ba80}nav button:last-child{border-bottom:1px solid #40595a}
+nav [aria-pressed=true]{color:#f5d99a}nav [aria-pressed=true]::after{content:"◆";margin-left:auto;font-size:10px}
+footer{padding:16px 0 0;margin-top:18px;border-top:1px solid #425759;color:#adc1b9;font-size:13px;letter-spacing:.028em;line-height:1.78}
+.links{gap:22px}.links a{font-size:14px}#num{font-variant-numeric:tabular-nums}
+@media(max-width:930px){
+main{width:94vw}article{display:flex;flex-direction:column;gap:19px}figure,aside{width:100%}aside{display:flex;gap:19px;flex-direction:column-reverse;align-items:stretch}nav{flex-direction:row;flex-wrap:wrap;gap:0}
+nav button{width:50%;gap:12px;font-size:14px;padding-right:12px}nav button:nth-child(3){border-bottom:1px solid #40595a}
+aside p{min-height:0;margin-bottom:0}header div small{display:none}.split{max-width:100%}.bar{font-size:13px}footer{flex-wrap:wrap}
+}
+@media(max-width:590px){
+header a,.links a{font-size:13px}h1{font-size:21px}header{gap:4px}nav button{font-size:13px;gap:8px;padding:11px 6px}nav b{font-size:14px}
+.tag{top:7px;padding:4px 8px;font-size:11px}#earlier{left:7px}#later{right:7px}.line b{width:37px;height:37px;font-size:17px}header{padding-bottom:12px}
+.bar{justify-content:center;margin-top:11px;flex-direction:column-reverse;gap:6px}.bar button{padding:4px 18px}aside p{font-size:14px}footer{gap:6px}
+}
+</style>
+<main>
+ <header><div><h1>マルベラの街割り</h1><small>MARUBERA  /  01 — 04</small></div><a href="./#M35">図版集へ</a></header>
+ <article>
+  <figure>
+   <div class="split" id="view" tabindex="0" role="slider" aria-label="初版を表示する割合" aria-describedby="how" aria-valuemin="0" aria-valuemax="100" aria-valuenow="44">
+     <img id="rev" alt="第4版の街並み"><img id="old" alt="初版の街並み">
+     <span class="tag" id="earlier">初版</span><span class="tag" id="later">第4版</span>
+     <span class="line" id="handle"><b aria-hidden="true">‹   ›</b></span>
+     <span class="busy" id="busy" role="status">図版を読み込み中</span>
+   </div>
+   <figcaption class="bar"><span id="how">境目を左右にドラッグするか、← → キーで動かせます。</span>
+    <div id="modes"><button data-mode="100">初版</button><button data-mode="50">比較</button><button data-mode="0">第4版</button></div>
+   </figcaption>
+  </figure>
+  <aside>
+    <div aria-live="polite"><small id="num"></small><h2 id="title"></h2><p id="note"></p></div>
+    <nav id="plates" aria-label="視点を選択"></nav>
+  </aside>
+ </article>
+ <footer><span>『白帽子の魔女と硝子塔の双子たち』　同じ視点と画角で撮影した立体模型</span>
+   <div class="links"><a id="oldlink" target="_blank" rel="noopener">初版の原寸</a><a id="revlink" target="_blank" rel="noopener">第4版の原寸</a></div>
+ </footer>
+</main>
+<script>
+'use strict';
+const shots=[
+ ['43','塔を真上から','塔を囲む水路','上が北。横幅は177 m。正門前の石橋から南へたどると、家の間で細い水路が折れ、砂時計亭の前を通る。'],
+ ['35','南東の空から','大運河の曲がり','港から来た舟は、銀貨橋の下を抜けて塔の南を回る。水路が枝分かれする角に、先の細い敷地や小さな船着場が生まれた。'],
+ ['37','銀貨橋の上空から','銀貨橋と家並み','手前に店の並ぶ銀貨橋、奥に塔の中庭。水際の壁と舟戸が岸の向きに沿い、路地をつなぐ橋がそれぞれの角度で架かる。'],
+ ['23','中庭を見下ろす','塔と市場の間','塔と回廊の位置は同じ。中庭の東側から小さな橋を渡ると、井戸のある市場に出る。屋根の隙間には小庭がのぞく。']
+];
+const el=id=>document.getElementById(id), area=el('view'), modes=Array.from(el('modes').children);
+let pct=44,turn=0;
+function split(v){
+ pct=Math.min(100,Math.max(0,Math.round(v*10)/10));area.style.setProperty('--x',pct+'%');area.setAttribute('aria-valuenow',pct);
+ area.setAttribute('aria-valuetext','初版 '+Math.round(pct)+'%、第4版 '+Math.round(100-pct)+'%');
+ el('handle').hidden=pct===0||pct===100;
+ el('earlier').hidden=area.clientWidth*pct/100<85;el('later').hidden=area.clientWidth*(100-pct)/100<95;
+ modes.forEach((b,j)=>b.setAttribute('aria-pressed',j===1?pct>0&&pct<100:pct===Number(b.dataset.mode)));
+}
+function pick(i){
+ const [n,label,title,note]=shots[i], seq=++turn;
+ el('busy').hidden=false;el('busy').textContent='図版を読み込み中';
+ el('num').textContent='0'+(i+1)+'   /   04     ·     M'+n;
+ el('title').textContent=title;el('note').textContent=note;
+ Array.from(el('plates').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ const old='./lagoon/v1_'+n+'.avif',rev='./gallery/M'+n+'.avif';
+ el('oldlink').href=old;el('revlink').href=rev;
+ const load=path=>new Promise((ok,fail)=>{const a=new Image();a.onload=()=>ok(a);a.onerror=fail;a.src=path;});
+ Promise.all([load(old),load(rev)]).then(pair=>{
+  if(seq!==turn)return;
+  el('old').src=pair[0].src;el('rev').src=pair[1].src;el('old').alt='初版　'+label;el('rev').alt='第4版　'+label;
+  el('busy').hidden=true;split(pct);
+ }).catch(()=>{if(seq===turn)el('busy').textContent='画像を読み込めませんでした。再度お試しください。';});
+}
+shots.forEach(([n,label],i)=>{
+ const b=document.createElement('button'),a=document.createElement('b');a.textContent='0'+(i+1);
+ b.append(a,label);b.onclick=()=>{if(location.hash==='#M'+n)pick(i);else location.hash='M'+n;};
+ el('plates').append(b);
+});
+function read(){pick(Math.max(0,shots.findIndex(x=>'#M'+x[0]===location.hash)));}
+function move(e){const box=area.getBoundingClientRect();split((e.clientX-box.left)*100/box.width);}
+area.addEventListener('pointerdown',e=>{if(e.button!==0)return;area.setPointerCapture(e.pointerId);area.focus({preventScroll:true});move(e);});
+area.addEventListener('pointermove',e=>{if(area.hasPointerCapture(e.pointerId))move(e);});
+area.addEventListener('keydown',e=>{
+ const change={Home:0,End:100,ArrowLeft:pct-2,ArrowRight:pct+2,PageUp:pct+10,PageDown:pct-10};
+ if(Object.hasOwn(change,e.key)){e.preventDefault();split(change[e.key]);}
+});
+modes.forEach(b=>b.onclick=()=>split(+b.dataset.mode));
+window.addEventListener('resize',()=>split(pct));window.addEventListener('hashchange',read);
+split(pct);read();
+</script>
+</html>

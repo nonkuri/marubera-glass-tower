@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="砂時計亭の玄関から食堂、帳場、暖炉まで。一階の平面図から8つの眺めを巡る。">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="./ui/tower.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>砂時計亭の一階　｜　硝子塔とマルベラ</title>
+<style>
+:root{color-scheme:light;--ink:#173939;--pine:#163333;--cream:#f7f4ea;--ecru:#c9ac79;--brick:#9c441d;--fine:#d1d0bf;--gold:#f3dbaa;--serif:"Yu Mincho","BIZ UDPMincho",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Yu Gothic UI","Meiryo",sans-serif;letter-spacing:.015em}
+[hidden]{display:none!important}
+a,button{font:inherit;color:inherit;background:none;border:0;text-decoration:none;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid #da803c;outline-offset:4px}
+a:hover{color:var(--brick)}
+main{width:min(1570px,94vw);margin:0 auto;padding:22px 0 20px}
+header,.title,.bar,.loom,.chapters,.sub,.rails,footer,.tools,.micro{display:flex;align-items:center;justify-content:space-between}
+header{padding:0 0 14px;border-bottom:1px solid var(--fine);gap:16px}
+.title{gap:17px;justify-content:flex-start}
+.brand{width:48px;height:59px;color:#8a582b}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.065em;line-height:1.44}
+h1{font-size:clamp(24px,2.4vw,37px)}
+h2{font-size:clamp(22px,1.77vw,29px)}
+h3{font-size:20px}
+.over{font:12px/1.3 Georgia,serif;color:#815129;letter-spacing:.185em}
+.chapters,.tools{justify-content:flex-end;gap:clamp(14px,2vw,32px);font-size:14px}
+.mainLink{padding:10px 17px;border:1px solid #728a7d}
+main>article{display:grid;grid-template-columns:minmax(0,1.74fr) minmax(345px,1fr);gap:clamp(20px,2.7vw,48px);margin:20px 0 23px}
+.still{position:relative;display:block;aspect-ratio:1.5;overflow:hidden;background:#183739}
+#photo,#plate{display:block;width:100%;height:100%;object-fit:cover}
+.tag,.big{position:absolute;display:inline-block;background:#102e2de8;color:#fff8e5;letter-spacing:.08em;font:14px/1.1 Georgia,serif;padding:8px 14px}
+.tag{top:14px;left:14px;border-left:2px solid var(--ecru)}
+.big{bottom:14px;right:14px;font:13px/1.1 "Yu Gothic UI",sans-serif;letter-spacing:.02em}
+.still:hover .big{color:#ffe1a9}
+.sub{gap:11px;justify-content:flex-start}
+#n{font:italic 26px/1.3 Georgia,serif;color:#92582b}
+.bar{gap:12px;margin-top:16px;align-items:baseline}
+#description{text-wrap:balance;line-height:1.93;font-size:clamp(14px,1.1vw,16px);margin-top:7px;max-width:58em}
+.rails{gap:9px}
+.rails button{border:1px solid #a9baaf;border-radius:50%;width:37px;aspect-ratio:1;display:grid;place-items:center;font-size:18px;line-height:1}
+.rails button:hover{background:#173737;color:#fff7e6}
+aside{min-width:0;align-self:start;padding:16px 16px 14px;background:var(--pine);color:#f4f2df}
+aside a:hover{color:var(--gold)}
+.loom,.micro{gap:10px;margin:2px 2px 15px}
+.loom a{font-size:13px;color:var(--gold)}
+#diagram{position:relative;width:100%;aspect-ratio:1.25;isolation:isolate;background:#1f2422;overflow:hidden}
+#diagram svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#shade{fill:#ffcb782d;stroke:#ffdda3;stroke-width:2;stroke-linejoin:round}
+#axis{stroke:#ffe4af;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:7 4}
+#guides{stroke:#fff5cf;stroke-width:1.9}
+#pointer circle{fill:#fff6da;stroke:#7a462b;stroke-width:1.7}
+#pins{position:absolute;inset:0;pointer-events:none}#pins a{pointer-events:auto;position:absolute;display:grid;place-items:center;width:clamp(24px,2.18vw,34px);aspect-ratio:1;transform:translate(-50%,-50%);line-height:1;font:clamp(14px,1.28vw,20px) Georgia,serif;background:#163536;color:#fff7dd;border:1.6px solid #fff8e0;border-radius:50%;box-shadow:0 1px 5px #0d17199c}
+#pins a[aria-current],#pins a:hover{z-index:2;box-shadow:0 0 0 3px #f8e9c4a8,0 2px 8px #13161267;background:#ae4620;color:white}
+#pins a[aria-current]{outline:1px solid #fff4d6;outline-offset:3px}
+#marking{font-size:13px;border:1px solid #7b9186;padding:5px 10px;color:#f5e5c7}
+#marking:hover{background:#2d5350}
+.micro{margin:14px 0 9px;color:#d6e0d8;font-size:13px;line-height:1.65}
+#meta{border-top:1px solid #59716a;margin-top:14px;padding-top:12px;display:flex;justify-content:space-between;flex-wrap:wrap;color:#f3d6a1;font-size:13px;gap:5px}
+#info{font-size:13px;color:#c3d0c7;margin:7px 0 2px;line-height:1.8}
+#strip{display:grid;gap:clamp(9px,1.06vw,18px);grid-template-columns:repeat(8,minmax(0,1fr));border-top:1px solid var(--fine);padding:15px 0 7px}
+#strip a{display:block;font-size:clamp(12px,1vw,15px);letter-spacing:.03em;position:relative}
+#strip a[aria-current]{color:var(--brick);font-weight:600}
+#strip a[aria-current] img{outline:2px solid var(--brick);outline-offset:3px}
+#strip img{width:100%;aspect-ratio:1.72;object-fit:cover;display:block;margin:3px 0 9px}
+#strip b{font:italic 1.06em Georgia,serif;margin-right:8px;color:#9c6636}
+footer{margin-top:16px;padding:15px 0 0;border-top:1px solid var(--fine);gap:20px;flex-wrap:wrap}
+footer p{color:#586e66;font-size:13px}
+.tools a{color:var(--brick);font-size:13px}
+.tools a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(min-width:1000px) and (max-height:980px){main{max-width:max(980px,147vh);padding-top:15px}h1{font-size:29px}.brand{height:51px}aside{padding:12px}main>article{margin:16px 0 18px}.bar{margin-top:11px}#strip img{aspect-ratio:2.1}#description{line-height:1.8;font-size:14.5px}#pins a{width:28px}}
+@media(max-width:1100px){.long{display:none}main>article{grid-template-columns:minmax(0,1.51fr) minmax(321px,1fr);gap:19px}aside{padding:12px}#info{font-size:12px}h3{font-size:17px}#strip b{margin-right:4px}}
+@media(max-width:820px){main{width:min(94vw,720px);padding-top:14px}header{padding-bottom:12px}.title{gap:10px}main>article{display:flex;flex-direction:column;margin:15px 0}.brand{height:48px;width:35px}aside{width:100%;padding:14px}#strip{grid-template-columns:repeat(4,minmax(0,1fr))}#strip a{font-size:13px}#pins a{width:30px;font-size:17px}.tools{flex-wrap:wrap}.mainLink{padding:7px 10px}.chapters{gap:12px}.bar{margin-top:10px}footer{gap:12px}}
+@media(max-width:560px){.over{font-size:9px;letter-spacing:.12em}.chapters{font-size:12px;gap:8px}header .signLink{display:none}h1{font-size:21px}.tag{top:9px;left:9px}.big{bottom:9px;right:9px}h2{font-size:19px}.rails button{width:30px}.rails{gap:6px}#n{font-size:20px}.sub{gap:7px}.bar{align-items:center;gap:4px}#pins a{width:24px;font-size:14px}#strip a{font-size:12px}#strip b{margin-right:2px}#strip img{aspect-ratio:1.45}.micro{font-size:12px}#marking{font-size:12px;min-width:69px;padding:5px 2px}#meta{font-size:12px}#diagram{margin:0}.loom{margin-bottom:12px}.tools{justify-content:flex-start;gap:10px 16px}}
+@media(max-width:385px){h1{font-size:19px}.title{gap:7px}.brand{width:27px}.mainLink{padding:6px 8px}.over{font-size:8px}h2{font-size:17px}#strip b{display:none}#strip{gap:7px}#strip a{text-align:center;font-size:11.6px}aside{padding:10px}.micro .explain{max-width:70%}#pins a{width:22px;font-size:13px}}
+
+#innModel{display:grid;grid-template-columns:minmax(290px,1fr) minmax(0,1.63fr);gap:clamp(24px,3.7vw,65px);align-items:center;border-top:1px solid #c9cebd;padding:clamp(15px,2.2vw,35px) 0 4px;margin:19px auto 0}
+#innModel .rel{color:#984722;font:normal 13.5px Georgia,serif;letter-spacing:.15em}
+#innModel h2{margin:11px 0 13px;line-height:1.5;font:500 clamp(22px,1.95vw,32px)/1.45 "Yu Mincho",serif;letter-spacing:.08em}
+#innModel p{font-size:clamp(14px,1.05vw,16px);line-height:1.98;color:#536961;margin:6px 0 14px;max-width:29em}
+#innModel a{font-size:14px;color:#984722;text-decoration:none}
+#innModel a:hover{text-decoration:underline;text-underline-offset:5px}
+#innModel .oblique{display:block;position:relative}
+#innModel .oblique img{display:block;position:static;width:100%;max-width:100%;object-fit:contain;height:auto;aspect-ratio:3/2;opacity:1}
+#innModel .oblique span{display:block;position:absolute;right:0;bottom:0;padding:5px 9px;background:#133735ed;color:#ffefdb;line-height:1.5;pointer-events:none;font-size:12px}
+#innModel .innTools{margin-top:17px;display:flex;gap:7px 20px;align-items:center;flex-wrap:wrap}
+#innModel .roomTour{display:inline-block;color:#fbf4df;background:#193936;padding:10px 16px;text-align:center;font-weight:600;font-size:13.5px;line-height:1.6}
+#innModel .roomTour:hover{opacity:.87;text-decoration:none}
+@media(max-width:820px){#innModel{grid-template-columns:1fr;gap:18px;max-width:660px}#innModel p{max-width:none}#innModel h2{margin:6px 0}#innModel .innTools{margin-top:10px}#innModel .oblique span{padding:4px 7px}}
+@media(max-width:395px){#innModel .innTools{gap:7px 14px}#innModel .roomTour{padding:9px 10px}#innModel a{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<a href="./#M19" class="title">
+<svg class="brand" viewBox="0 0 58 66" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 11L29 3L54 11V55L29 63L4 55Z M7 14L29 6L51 14V52L29 60L7 52Z M15 14H43M15 52H43M18 15V51M40 15V51 M21 17H37C37 25 30 27 30 33C30 39 37 41 37 49H21C21 41 28 39 28 33C28 27 21 25 21 17Z"/>
+<path d="M23 21H35L29 29ZM23 47L29 42L35 47Z" fill="currentColor" stroke="none"/></svg>
+<div><div class="over">MARUBERA　/　LOCANDA</div><h1>砂時計亭の一階</h1></div></a>
+<nav class="chapters">
+<a class="long" href="./walk.html#1">小路から塔へ</a>
+<a class="signLink" href="./compare.html#M19">看板を比べる</a>
+<a class="mainLink" id="book" href="./#M19">図版集へ</a>
+</nav>
+</header>
+<article>
+<figure>
+<a class="still" target="_blank" rel="noopener" id="full" href="./gallery/M19.avif">
+<img id="photo" alt="砂時計亭の玄関" src="./gallery/M19.avif" fetchpriority="high">
+<span class="tag" id="code">M19</span><span class="big">原寸で見る</span>
+</a>
+<figcaption aria-live="polite">
+<div class="bar">
+<div class="sub"><span id="n">02</span><h2 id="title">砂時計亭の玄関</h2></div>
+<div class="rails"><button id="prev" aria-label="前の視点" title="前の視点（←）">‹</button><button id="next" aria-label="次の視点" title="次の視点（→）">›</button></div>
+</div><p id="description"></p>
+</figcaption>
+</figure>
+<aside>
+<div class="loom"><h3>撮影位置と向き</h3><a id="floor" href="./plans/inn.avif" target="_blank" rel="noopener">平面を拡大</a></div>
+<div id="diagram">
+<img id="plate" src="./plans/inn.avif" alt="小路を下にした一階の水平断面。左に暖炉と食卓、正面に帳場、右に階段">
+<svg id="notes" viewBox="0 0 628 502.4" aria-hidden="true">
+<g font-family="Yu Gothic UI,Meiryo,sans-serif" font-size="18" fill="#fff5dc">
+<g transform="translate(490 19)">
+<path d="M0 1H80M0 -5v12M40 1v6M80 -5v12" fill="none" stroke="#fff0d5" stroke-width="2"/>
+<text y="26" x="40" text-anchor="middle" font-family="Georgia,serif">2 m</text>
+</g>
+<g transform="translate(41 91)"><circle r="31" fill="#102f30" stroke="#e5d2a0" stroke-width="1.3"/>
+<text x="0" y="-8" text-anchor="middle" fill="#ffeebf" font-size="14">北</text>
+<path transform="rotate(6.97)" fill="#e8c17e" d="M0 24L-9 -3L0 2L9 -3Z"/></g>
+</g>
+<g id="floornames" fill="#fff4d4" font-family="Yu Gothic UI,Meiryo,sans-serif" font-size="19" text-anchor="middle">
+<g transform="translate(165 49)"><rect x="-39" y="-19" width="78" height="33" rx="2" fill="#122d2ee6"/><text y="5">暖炉</text></g>
+<g transform="translate(300 104)"><rect x="-39" y="-19" width="78" height="33" rx="2" fill="#122d2ee6"/><text y="5">帳場</text></g>
+<g transform="translate(450 192)"><rect x="-62" y="-19" width="124" height="33" rx="2" fill="#122d2ee6"/><text y="5">二階へ</text></g>
+<g transform="translate(173 390)"><rect x="-60" y="-19" width="120" height="33" rx="2" fill="#122d2ee6"/><text y="5">← 砂時計橋</text></g>
+</g>
+<g id="pointer"><path id="shade"/><path id="axis"/><g id="guides"></g><g id="points"></g></g>
+</svg>
+<nav id="pins" aria-label="図から視点を選ぶ"></nav>
+</div>
+<div class="micro"><span class="explain">番号を選ぶと、その位置の眺めに移ります。</span><button id="marking" aria-pressed="true">印を隠す</button></div>
+<div id="meta"><span id="frame"></span><span id="height"></span></div>
+<p id="info">扇形は撮影の向きとおよその画角です。食堂の床から約1.88 mで切った平面で、画面下が小路、左手が運河の方角です。</p>
+</aside>
+</article>
+<nav id="strip" aria-label="八つの眺め"></nav>
+<section id="innModel" aria-label="砂時計亭の単体模型">
+  <div>
+    <div class="rel">LOCANDA　 / 　03</div>
+    <h2>天井を外して見る一階</h2>
+    <p>玄関から赤い敷物をたどると、正面に帳場があります。左奥に暖炉と食卓、右手に二階へ続く階段が見えます。</p>
+    <p>窓際の卓と暖炉から奥の帳場まで、部屋のつながりを一望できます。上の平面図で番号を選ぶと、その場所から見た眺めに切り替わります。</p>
+    <div class="innTools"><a class="roomTour" href="./#P03">玄関を360°で見る</a><a href="./compare.html#M19">看板の寸法</a></div>
+  </div>
+  <a class="oblique" href="./details/cutaway.avif" target="_blank" rel="noopener"><img src="./details/cutaway.avif" alt="食堂と帳場の上から見下ろした砂時計亭の一階の模型" loading="lazy" width="2736" height="1824"><span>原寸</span></a>
+</section>
+<footer>
+<p>『白帽子の魔女と硝子塔の双子たち』　自由都市マルベラ</p>
+<div class="tools">
+<a href="./details/hourglass.svg" target="_blank" rel="noopener">看板の寸法図</a>
+<a href="./compare.html#M19">木札を比べる</a>
+<a href="./#P03">小路を360°で見る</a>
+</div>
+</footer>
+</main>
+<script>
+'use strict';
+const shots=[["D24","砂時計橋へ続く小路",508.96,415.96,-177.26,39.14,1.539,"小路の曲がりから砂時計橋を見通す。右に宿の木札と灯具、左には雑貨屋の棚。干し魚を売る屋台は橋のたもとにある。","橋への道",0,0],["M19","砂時計亭の玄関",310.56,434.48,-118.45,51.57,1.508,"運河から一本入った小路の角。油を塗った木彫りの砂時計が、宿と食事処の目印だ。扉の奥には暖炉、窓の向こうには女将のいる帳場が見える。","宿の入口",0,0],["D19","小路に面した食堂",248.24,314.12,-88.32,45.6,1.54,"戸口から入ると、左は火にあたれる長椅子と食卓、右は宿帳のある帳場。小路から運河へ回り込む二面に窓を開けた。","食堂",0,0],["D20","帳場の十二本の釘",293.84,247.04,-81.37,37.41,1.618,"女将が客を迎える帳場。十二本の釘に鍵が九つ残る。石板には白墨で「二階　白帽子さま　二十四日まで前払い」。","帳場",0,0],["D23","階段口と食堂",111.56,194.44,4.72,45.73,1.411,"食堂の奥から入口を振り返る。帳場の横を通り、右奥の階段を上がると宿の二階へ続く。","階段口",-38,-17],["D21","暖炉と煮込み鍋",131.96,209.12,-71.17,39.78,1.43,"薪を積んだ炉に鉄の横棒を通し、鎖で鍋を吊った。運河に面した窓辺の卓で、火を眺めながら食事ができる。","暖炉",4,22],["D22","黒パンと山羊のチーズ",188.08,244.08,126.1,31.5,1.637,"焼き目のついた黒パン、山羊のチーズ、肉の入った汁椀。葡萄酒の瓶を挟み、窓辺に二人分の器が並ぶ。","食卓",24,9],["D14","灯のともる砂時計亭",95.56,445.28,-38.34,46.41,1.568,"日が暮れ、砂時計を彫った札の下に灯がともる。暖炉の橙色が開いた戸口を抜けて、雨の残る石畳まで差している。","宵の宿",0,0]];
+const $=id=>document.getElementById(id);
+const padded=j=>('0'+(j+1)).slice(-2);
+let sel=-1;
+const icons=[],rail=[];
+shots.forEach(([id,title,x,y,degrees,half,z,desc,short,ox,oy],i)=>{
+ const pin=document.createElement('a'),mini=document.createElement('a'),image=new Image(),number=document.createElement('b');
+ pin.href=mini.href='#'+id;
+ pin.style.left=((x+ox)/6.28)+'%';pin.style.top=((y+oy)/5.024)+'%';
+ pin.textContent=String(i+1);pin.setAttribute('aria-label',pin.title=(i+1)+'　'+title);
+ $('pins').append(pin);icons.push(pin);
+ if(ox||oy){
+   const line=document.createElementNS('http://www.w3.org/2000/svg','line'),point=document.createElementNS('http://www.w3.org/2000/svg','circle');
+   Object.entries({x1:x,y1:y,x2:x+ox,y2:y+oy}).forEach(([k,v])=>line.setAttribute(k,v));
+   Object.entries({cx:x,cy:y,r:4.1}).forEach(([k,v])=>point.setAttribute(k,v));
+   $('guides').append(line);$('points').append(point);
+ }
+ mini.title=title;number.textContent=padded(i);
+ image.alt='';image.src='./thumb/'+id+'.webp';
+ mini.append(image,number,document.createTextNode(short));$('strip').append(mini);rail.push(mini);
+});
+function mark(){
+ $('pins').hidden=!$('pins').hidden;
+ $('notes').style.display=$('pins').hidden?'none':'block';
+ $('marking').textContent=$('pins').hidden?'印を表示':'印を隠す';
+ $('marking').setAttribute('aria-pressed',String(!$('pins').hidden));
+}
+$('marking').addEventListener('click',mark);
+function read(){
+ let i=shots.findIndex(x=>location.hash==='#'+x[0]);if(i<0)i=1;
+ sel=i;
+ const [id,title,x,y,degrees,half,z,desc]=shots[i];
+ $('book').href='./#'+id;
+ $('photo').alt=title;
+ $('full').href='./gallery/'+id+'.avif';$('photo').src=$('full').href;
+ $('code').textContent=id;$('title').textContent=title;$('n').textContent=padded(i);$('description').textContent=desc;
+ $('frame').textContent='シーン '+(id[0]==='D'?'05':'01')+'　フレーム '+id.slice(1);$('height').textContent='石畳から '+z.toFixed(2)+' m';
+ for(const nodes of [icons,rail])nodes.forEach((node,j)=>{if(j===i)node.setAttribute('aria-current','location');else node.removeAttribute('aria-current')});
+ const vec=(a,r)=>[x+r*Math.cos(a*Math.PI/180),y+r*Math.sin(a*Math.PI/180)].join(' ');
+ const r=117;
+ $('shade').setAttribute('d','M'+x+' '+y+' L'+vec(degrees-half,r)+' A'+r+' '+r+' 0 0 1 '+vec(degrees+half,r)+'Z');
+ $('axis').setAttribute('d','M'+x+' '+y+'L'+vec(degrees,r+16));
+}
+function go(dir){location.hash=shots[(sel+dir+shots.length)%shots.length][0]}
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+window.addEventListener('hashchange',read);
+window.addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(e.key==='ArrowLeft'?-1:1)}});
+read();
+</script>
+</body>
+</html>

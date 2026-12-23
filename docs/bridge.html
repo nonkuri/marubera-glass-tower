@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="マルベラの石橋の輪石と要石を、水面からの眺めや分解模型で見る。">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="./ui/tower.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>石橋の組み方を比べる　｜　硝子塔とマルベラ</title>
+<style>
+*{box-sizing:border-box} :root{--paper:#f7f5ed;--ink:#153638;--muted:#4c635f;--rust:#8b5423;--line:#c7cdc0;--mint:#dae6df;--mincho:"Yu Mincho",YuMincho,"BIZ UDPMincho",serif}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.65 "Yu Gothic UI","BIZ UDPGothic",Meiryo,sans-serif;-webkit-text-size-adjust:100%}
+button,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none}
+button{border:0;background:none;padding:0}
+a:hover,button:not([aria-pressed=true]):hover{color:var(--rust)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #bc7c34;outline-offset:4px}
+main,header .wrap{width:min(94%,1560px);margin:auto}
+header{border-bottom:1px solid var(--line)}
+.wrap,.identity,.links,.headline,.toolbar,.actions,.mode,.sidelinks,footer{display:flex;align-items:center}
+.wrap,.headline,.toolbar,footer{justify-content:space-between;gap:16px}
+.wrap{min-height:60px}
+.identity{font-family:var(--mincho);font-size:18px;font-weight:700;letter-spacing:.13em;gap:12px}
+.identity svg{width:31px;height:31px;color:var(--rust)}
+.links,.sidelinks{gap:26px}
+.links a,footer a{font-size:13.5px;font-weight:600}
+a .out{display:inline-block;margin-left:7px;font:1em/1.4 Arial;color:var(--rust)}
+.headline{padding:20px 0 14px}
+.headingL{display:flex;align-items:baseline;gap:16px}
+.headingL .number{font:italic 26px/1 Georgia;color:var(--rust)}
+h1,h2{font-family:var(--mincho);font-weight:600;margin:0;line-height:1.4}
+h1{font-size:clamp(26px,2.32vw,37px);letter-spacing:.042em}
+h2{font-size:clamp(20px,1.7vw,27px);letter-spacing:.025em}
+.mode{gap:clamp(18px,2.65vw,45px);flex-wrap:wrap}
+.mode button{font-size:16px;font-weight:650;padding:8px 0 6px;border-bottom:2px solid transparent}
+.mode button[aria-pressed=true]{border-bottom-color:#ad793c;color:var(--rust)}
+#choices{display:flex;gap:0;flex-wrap:wrap;border-top:1px solid var(--line);margin-bottom:14px}
+#choices button{text-align:left;flex:1 1 auto;margin:0 10px 0 0;display:flex;align-items:center;gap:.78em;padding:10px 10px 9px 0;font-size:14.5px;line-height:1.43;min-height:43px}
+#choices button:last-child{margin-right:0}
+#choices button[aria-pressed=true]{font-weight:700}
+#choices button[aria-pressed=true]::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#b17d3b}
+#choices strong,.code{font:600 13px Consolas,"Courier New",monospace;letter-spacing:.035em;color:var(--rust)}
+body[data-mode="study"] #choices button{font-size:14px;gap:8px}
+#choices span{white-space:nowrap}
+figure{margin:0}
+#stage{position:relative;isolation:isolate;overflow:hidden;background:#112c2c;width:100%;height:clamp(390px,calc(100svh - 344px),865px);user-select:none;-webkit-user-select:none}
+#stage:has([type="range"]:focus-visible){outline:3px solid #b7792f;outline-offset:3px}
+#stage img{position:absolute;display:block;max-width:none;pointer-events:none;object-fit:fill}
+#base,#old{position:absolute;inset:0}
+#old{clip-path:inset(0 calc(100% - var(--linepos)) 0 0);pointer-events:none}
+#stage[data-state="single"] #old,#stage[data-state="single"] .swipe,#stage[data-state="single"] .badge,#stage[data-state="single"] #split{display:none}
+#split{position:absolute;display:block;inset:0;width:100%;height:100%;margin:0;cursor:ew-resize;z-index:4;opacity:.001;appearance:none;-webkit-appearance:none;touch-action:pan-y;background:transparent}
+#split::-webkit-slider-runnable-track{height:100%;width:100%;background:transparent}
+#split::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:1px;height:100%;background:transparent}
+#split::-moz-range-track{height:100%;width:100%;background:transparent}
+#split::-moz-range-thumb{width:1px;border:0;background:transparent}
+.swipe{position:absolute;left:var(--linepos);width:2px;top:0;bottom:0;transform:translateX(-50%);background:#fff9e9;box-shadow:0 0 6px #25190839;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.swipe b{background:#fffcf4;color:var(--ink);width:46px;flex-shrink:0;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 13px #0e121552}
+.swipe svg{width:24px;height:24px}
+#stage[data-edge="true"] .swipe{visibility:hidden}
+.badge{position:absolute;top:17px;padding:5px 14px;background:#0a272bcf;backdrop-filter:blur(6px);color:#f8f5e9;font-size:13.2px;letter-spacing:.085em;font-weight:650;pointer-events:none}
+#left{left:17px}#right{right:17px}#stage[data-state="single"]{background:#102a2b}
+body[data-mode="study"] #stage{background:#f2f1ee;box-shadow:inset 0 0 0 1px #e7e6df}
+#stage[data-state="single"] img{width:100%!important;height:100%!important;left:0!important;top:0!important;object-fit:contain}
+#status{position:absolute;z-index:6;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;background:#122f30e6;padding:.72em 1.5em;pointer-events:none;text-align:center;font-size:14px}
+.toolbar{min-height:60px;flex-wrap:wrap;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.actions{gap:0;flex-wrap:wrap}
+.actions button,.actions a,#full,.openbtn{font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;line-height:1.3}
+.actions button{padding:9px 16px;box-shadow:inset 0 0 0 1px #bac5bb;margin-right:-1px}
+.actions button[aria-pressed=true]{background:var(--ink);color:var(--paper);box-shadow:inset 0 0 0 1px var(--ink)}
+.tip{font-size:13px;color:var(--muted);flex:1;text-align:center}
+.toolbar svg{width:18px;height:18px;flex-shrink:0}
+.sidelinks{font-weight:600;gap:20px}
+#scale,#full{display:flex;align-items:center;gap:6px;font-size:14px;min-height:36px}
+.description{display:grid;grid-template-columns:minmax(240px,28%) 1fr max-content;align-items:start;gap:clamp(22px,3vw,60px);margin:23px 0 29px}
+.description h2 span{display:block;margin:0 0 8px;font:600 13px/1.4 "Yu Gothic UI",Meiryo,sans-serif;color:var(--rust);letter-spacing:.12em}
+#explain{font-size:15px;max-width:49em;margin:0;line-height:1.95;white-space:pre-line}
+.openbtn{border-bottom:1px solid #ae8654;padding:8px 0;font-weight:600;align-self:center;white-space:nowrap}
+footer{padding:17px 0 28px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;gap:20px;flex-wrap:wrap}
+footer div{display:flex;gap:25px;flex-wrap:wrap}
+body.full{overflow:hidden}
+body.full figure{background:var(--paper);position:fixed;inset:0;z-index:10;padding:12px;color:var(--ink);display:flex;flex-direction:column}
+body.full #stage{min-height:0;flex:1}
+body.full .toolbar{border:0;padding-bottom:0}
+[hidden]{display:none!important}
+@media(max-width:1000px){
+ .mode{gap:17px}.mode button{font-size:14.5px} .tip{font-size:12px}.description{grid-template-columns:1fr 2fr;gap:14px} .openbtn{justify-self:start;grid-column:2} .sidelinks{gap:16px}
+ .actions button{padding-inline:12px}#choices button{font-size:14px;gap:6px}
+ body[data-mode="study"] #choices button{flex:0 0 calc(25% - 10px)}
+}
+@media(max-width:765px){
+ main,header .wrap{width:92%}.wrap{min-height:52px}.identity{font-size:15px;gap:7px;letter-spacing:.04em}.identity svg{width:26px;height:26px}
+ .links{gap:13px}.links a{font-size:12.5px}.links a .out{margin-left:3px}.links a:first-child{display:none}
+ .headline{display:block;padding:14px 0 0}.headingL{gap:10px}.headingL .number{font-size:21px}
+ .mode{display:flex;gap:0;justify-content:space-between;margin-top:11px}.mode button{padding:6px 0 7px;font-size:14px}
+ #choices{padding:8px 0;margin-bottom:2px}
+ #choices button,body[data-mode="study"] #choices button{font-size:13.3px;flex:0 0 50%;margin:0;gap:7px;min-height:33px;padding:7px 3px 7px 0}
+ #choices strong{font-size:12px}
+ #stage{height:clamp(228px,69vw,415px)}
+ #stage[data-state="single"]{height:auto;aspect-ratio:3/2}
+ .badge{font-size:12px;padding:4px 9px;top:10px}#left{left:10px}#right{right:10px}
+ .swipe b{width:38px;height:38px}.swipe svg{width:20px}
+ .toolbar{gap:9px;padding:12px 0;min-height:46px}
+ .tip{order:3;flex-basis:100%;text-align:left;line-height:1.5}
+ .actions button{font-size:13px;padding:9px 12px}
+ .sidelinks{gap:11px}#scale,#full{font-size:13px}.toolbar svg{width:16px;height:16px}
+ .description{display:block;margin:16px 0 24px}
+ .description h2 span{font-size:12px;margin-bottom:4px}
+ #explain{font-size:14px;margin:10px 0 12px;line-height:1.9;white-space:normal}
+ .openbtn{width:max-content}footer{display:block;font-size:12px}footer div{gap:10px 20px;margin-bottom:14px}footer a{font-size:12.6px}
+ body.full #stage{aspect-ratio:auto}
+}
+@media(max-width:500px){
+ .sidelinks{margin-left:auto} .actions button{padding:8px 10px} .sidelinks svg{display:none}
+ #scale,#full{font-size:12.5px}.actions button{font-size:12.5px}.toolbar{gap:7px}
+ #choices button{white-space:normal}.tip{font-size:12.2px}
+}
+@media(max-width:370px){.actions button{padding:8px}.toolbar{gap:5px}.sidelinks{gap:8px}}
+@media(max-height:520px) and (orientation:landscape){.full .tip{display:none}.full .toolbar{min-height:36px;padding:5px 0 0}.full figure{padding:5px}}
+</style>
+</head>
+<body data-mode="compare">
+<header><div class="wrap">
+<a class="identity" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><path id="leaf" d="M20 17L16.75 11.6L20 4L23.25 11.6Z"/></defs><circle cx="20" cy="20" r="19" stroke="currentColor" stroke-width="1.1" fill="none"/><g fill="currentColor"><use href="#leaf" transform="rotate(0 20 20)"/><use href="#leaf" transform="rotate(45 20 20)"/><use href="#leaf" transform="rotate(90 20 20)"/><use href="#leaf" transform="rotate(135 20 20)"/><use href="#leaf" transform="rotate(180 20 20)"/><use href="#leaf" transform="rotate(225 20 20)"/><use href="#leaf" transform="rotate(270 20 20)"/><use href="#leaf" transform="rotate(315 20 20)"/><circle cx="20" cy="20" r="2.65"/></g></svg>硝子塔とマルベラ</a>
+<div class="links"><a href="./walk.html">街を歩く<span class="out"></span></a><a href="./#M22">正門と石橋</a></div>
+</div></header>
+<main>
+<div class="headline">
+<div class="headingL"><span class="number">III</span><h1>石橋の組み方</h1></div>
+<nav class="mode" aria-label="見たい内容を選ぶ">
+<button data-key="compare" aria-pressed="true">新旧を比べる</button>
+<button data-key="water" aria-pressed="false">橋をくぐる</button>
+<button data-key="study" aria-pressed="false">分解模型を見る</button>
+</nav>
+</div>
+<nav id="choices" aria-label="構図を選ぶ"></nav>
+<figure>
+<div id="stage" data-state="compare" style="--linepos:36%">
+<div id="base"><img id="img" alt="正門の石橋の第4版" draggable="false"></div>
+<div id="old"><img id="before" alt="同じ構図で見た第2版" draggable="false"></div>
+<div class="badge" id="left">第2版</div><div class="badge" id="right">第4版</div>
+<div class="swipe"><b><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 7-7 7 7 7m8-14 7 7-7 7"/></svg></b></div>
+<input type="range" id="split" min="0" max="100" step=".25" value="36" aria-label="左の第2版を表示する割合。左右の矢印キーで比較" aria-describedby="tip">
+<div id="status" role="status" hidden></div>
+</div>
+<figcaption class="toolbar">
+<div class="actions" id="presets"><button data-ratio="100">第2版</button><button data-ratio="50">半分ずつ</button><button data-ratio="0">第4版</button></div>
+<div class="actions" id="advance" hidden><button id="back" aria-label="一つ前の図">← 前の図</button><button id="forth" aria-label="次の図">次の図 →</button></div>
+<div id="tip" class="tip">境目を左右に動かすと、同じ位置で石の違いを比べられます。</div>
+<div class="sidelinks"><button id="scale" aria-pressed="false"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.4"/><path d="m12 12 4.5 4.5M4.7 7.5h5.6"/></svg><span>構図全体</span></button>
+<button id="full" aria-pressed="false"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 7V2H7M11 2H16V7M2 11V16H7M11 16H16V11"/></svg><span>拡大</span></button></div>
+</figcaption>
+</figure>
+<div class="description" aria-live="polite">
+<h2><span id="kicker"></span><b id="name"></b></h2>
+<p id="explain"></p><a id="openImage" class="openbtn" href="./gallery/M22.avif" target="_blank" rel="noopener"><span>第4版の原寸画像</span><span class="out"></span></a>
+</div>
+<footer><div><a href="./#M22">正門と石橋の全景</a><a href="./#M12">水面から見た橋</a>
+<a href="./city.html">運河と街割りの比較<span class="out"></span></a><a href="./">街と塔の図版へ<span class="out"></span></a></div>
+<span>『白帽子の魔女と硝子塔の双子たち』　建築図版　第三版</span></footer>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const data={
+compare:[
+['M22','門前の石橋','正門を見上げて','輪石の継ぎ目','花章の付いた白い石が中央の要石です。左右の石を一つずつ追うと、岸に近づくにつれて継ぎ目が傾きます。上の壁では、石を水平に積み、縦の継ぎ目を段ごとにずらしました。',[.404,.565,.596,.435]],
+['M12','水面から正面へ','正門の石橋','二十一個の輪石','橋の片面には、左右に十個ずつの輪石と中央の要石が見えます。輪石の外側に合わせて壁石を切り欠き、端に薄い石片が残らないようにしています。',[.141,.415,.717,.442]],
+['M03','砂時計橋','砂時計亭の前','石の欄干と橋の足元','上の透かし欄干と、下のアーチに挟まれた壁は細くなっています。輪石の幅を変えずに、欄干の下の石を場所ごとに切り合わせています。',[.354,.417,.432,.402]],
+['M36','銀貨橋','大運河を渡る','店と大アーチ','大運河の橋には片面四十三個の輪石が並びます。店の外側の柱は欄干の上、内側の柱は平らな床の上に据えました。屋根の下の三つの小アーチにも楔形の石を使っています。',[.025,.225,.95,.567]]
+],
+water:[
+['B03','橋に近づく','正門の石橋　西面','石を積み分ける','黄みを帯びた輪石に沿って、上の壁石を一つずつ切り合わせています。笠石の下でも、斜面に当たる石の形を調整しています。'],
+['B02','舟から見上げる','正門の石橋　西の水際','花章の向こうへ','花章のある要石から、橋の下へ白い石の列が続きます。奥に見えるのは塔の島の廻廊と、その先の小橋です。石の境が読めるよう、水面からの照り返しに補助光を加えました。'],
+['B05','橋の真下へ','正門の石橋　下面','五個の列と六個の列','中央には白い輪石が五個並び、隣の列には六個並びます。両端の石の長さを変えながら、奥行き方向の目地を互い違いにしています。'],
+['B08','階段を上る','正門の石橋　南の橋詰','塔の正門へ','階段の向こうに、硝子塔の白い石壁が見えます。踏石は足元の線が一直線にそろわないように分け、欄干の内側には外側と同じ壁石の面を出しています。']
+],
+study:[
+['S01','全体','組積模型　01','正門へ渡る石橋','街の模型から橋を取り出しました。石の数も寸法も街の中と同じです。各図の番号は、制作時の組積模型のフレーム番号に対応しています。'],
+['S02','側面','組積模型　02','花章を中心に','左右の支点の間は9.00 m。水面からアーチの頂部の下面までは約2.06 mです。いずれもこの立体模型での寸法です。'],
+['S03','下面','組積模型　03','橋の奥行き','側面の輪石は橋の下面まで回り込みます。隣り合う列で石の長さが違うため、下面の目地は一列おきにずれます。'],
+['S04','輪石','組積模型　04','輪石と橋台','両岸の橋台から楔形の石を並べ、上に壁石と階段が載るアーチを組みました。水際の石には運河に面した部分の濡れ跡が残ります。'],
+['S05','要石','組積模型　05','中央の要石を抜く','中央の列を上に移した展示です。最上部の白い石は、正面から見ると上が広く、下が狭い楔形になっています。花章は東西の両面に一つずつ付いています。'],
+['S06','分解','組積模型　06','橋を分けて見る','手前と奥に壁石と笠石を分けました。中央には、輪石の上から階段までの隙間を埋める中詰めがあります。各部の間隔は、重なりが見えるように広げたものです。'],
+['S07','片側を外す','組積模型　07','階段の下をのぞく','西側の壁を外すと、階段の裏側と円弧の間の中詰めが見えます。塔の正門に近い北岸は図の左側です。'],
+['S08','円心','組積模型　08','一つの円心に集まる','輪石の継ぎ目と両端の支えの傾きを、細い線で水面より下まで延ばしています。線が集まる点が円心です。内側の円弧の半径は約6.12 mです。']
+]}
+
+const current={mode:'compare',index:0,full:false,whole:false}
+const stage=$('stage'),split=$('split'),img=$('img'),old=$('before')
+const press=(b,q)=>b.setAttribute('aria-pressed',String(!!q))
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
+const frame=()=>data[current.mode][current.index]
+let loadId=0
+function updateSlide(value){
+  const v=clamp(Number(value),0,100)
+  split.value=v
+  split.setAttribute('aria-valuetext','第2版が'+Math.round(v)+'%、第4版が'+Math.round(100-v)+'%')
+  stage.style.setProperty('--linepos',v+'%')
+  stage.dataset.edge=(v<.3||v>99.7)
+  $('left').hidden=v*stage.clientWidth/100<98
+  $('right').hidden=(100-v)*stage.clientWidth/100<98
+  document.querySelectorAll('[data-ratio]').forEach(b=>press(b,+b.dataset.ratio===v))
+}
+function fit(){
+  if(current.mode!=='compare')return
+  const [x,y,w,h]=frame()[5],W=stage.clientWidth,H=stage.clientHeight
+  const tight=Math.min(W/(3*w),H/(2*h)),boost=W/H<1.66&&current.index!==1?1.155:1
+  const s=current.whole?Math.min(W/3,H/2):Math.max(W/3,H/2,Math.min(tight*boost,H/(2*h)))
+  const a=3*s,b=2*s
+  const dx=current.whole?(W-a)/2:clamp(W/2-a*(x+w/2),W-a,0)
+  const dy=current.whole?(H-b)/2:clamp(H/2-b*(y+h/2),H-b,0)
+  for(const el of [img,old])Object.assign(el.style,{width:a+'px',height:b+'px',left:dx+'px',top:dy+'px'})
+  $('scale').querySelector('span').textContent=current.whole?'橋に寄る':'構図全体'
+  $('scale').querySelector('path').setAttribute('d','m12 12 4.5 4.5M4.7 7.5h5.6'+(current.whole?'m-2.8-2.8v5.6':''))
+  press($('scale'),current.whole)
+  updateSlide(split.value)
+}
+function choose(mode,index,remember=true){
+  const change=mode!==current.mode
+  Object.assign(current,{mode,index})
+  const group=data[mode],item=group[index],key=item[0],compare=mode==='compare'
+  document.body.dataset.mode=mode
+  document.querySelectorAll('[data-key]').forEach(b=>press(b,b.dataset.key===mode))
+  stage.dataset.state=compare?'compare':'single'
+  $('scale').hidden=$('presets').hidden=!compare
+  $('advance').hidden=compare
+  $('tip').textContent=compare?'境目を左右に動かして、同じ場所を見比べられます。':mode==='water'?'左右の矢印キーでも図を切り替えられます。':'組積模型のフレーム番号と各図の番号は同じです。'
+  if(change||!$('choices').childElementCount){
+    $('choices').replaceChildren(...group.map(([code,title],i)=>{
+      const b=document.createElement('button')
+      const c=document.createElement('strong');c.textContent=code
+      const label=document.createElement('span');label.textContent=title
+      b.append(c,label)
+      b.onclick=()=>choose(mode,i)
+      return b
+    }))
+  }
+  Array.from($('choices').children).forEach((b,i)=>press(b,index===i))
+  $('name').textContent=item[3]
+  $('kicker').textContent=item[2]
+  $('explain').textContent=item[4]
+  const source=(compare?'./gallery/':'./arches/')+key+'.avif'
+  $('openImage').href=source
+  $('openImage').querySelector('span').textContent=compare?'第4版の原寸画像':'原寸画像を開く'
+  if(remember)history.replaceState(null,'','#'+key)
+  if(change)current.whole=false
+  if(compare&&stage.clientWidth<525&&split.value==="36")split.value=20
+  fit()
+  const token=++loadId
+  const prepare=(node,url,alt)=>new Promise((resolve,reject)=>{
+    node.onload=resolve;node.onerror=reject;node.alt=alt;node.src=url
+    if(node.complete&&node.naturalWidth)resolve()
+  })
+  $('status').textContent='図を読み込んでいます'
+  $('status').hidden=false
+  const pending=[prepare(img,source,item[2]+'　'+item[3]+(compare?'　第4版':''))]
+  if(compare)pending.push(prepare(old,'./arches2/'+key+'.avif',item[2]+'　第2版'))
+  Promise.all(pending).then(()=>{if(token===loadId)$('status').hidden=true}).catch(()=>{
+    if(token===loadId)$('status').textContent='画像を読み込めませんでした。再度お試しください。'
+  })
+}
+function locate(){
+  const hash=location.hash.slice(1).toUpperCase()
+  for(const [mode,list] of Object.entries(data)){
+     const i=list.findIndex(q=>q[0]===hash)
+     if(i!==-1){choose(mode,i,false);return}
+  }
+  choose('compare',0,false)
+}
+const step=delta=>{const l=data[current.mode].length;choose(current.mode,(current.index+delta+l)%l)}
+document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>choose(b.dataset.key,0))
+document.querySelectorAll('[data-ratio]').forEach(b=>b.onclick=()=>updateSlide(b.dataset.ratio))
+$('back').onclick=()=>step(-1)
+$('forth').onclick=()=>step(1)
+split.addEventListener('input',()=>updateSlide(split.value))
+split.addEventListener('keydown',e=>{
+ const v=+split.value
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+   e.preventDefault()
+   updateSlide(v+(e.key==='ArrowLeft'?-1:1)*(e.shiftKey?10:2))
+ }
+})
+$('scale').onclick=()=>{current.whole=!current.whole;fit()}
+const expand=()=>{
+  current.full=!current.full
+  document.body.classList.toggle('full',current.full)
+  for(const el of document.querySelectorAll('header,.headline,#choices,.description,footer'))el.inert=current.full
+  press($('full'),current.full)
+  $('full').querySelector('span').textContent=current.full?'戻る':'拡大'
+  $('full').focus({preventScroll:true});fit()
+}
+$('full').onclick=expand
+document.addEventListener('keydown',ev=>{
+ if(ev.key==='Escape'&&current.full){ev.preventDefault();expand();return}
+ if(ev.altKey||ev.ctrlKey||ev.metaKey||ev.target===split)return
+ if(ev.key==='ArrowLeft'||ev.key==='ArrowRight'){
+  ev.preventDefault()
+  const d=ev.key==='ArrowLeft'?-1:1
+  if(current.mode==='compare'&&!ev.shiftKey)updateSlide(+split.value+d*2)
+  else step(d)
+ }
+})
+new ResizeObserver(fit).observe(stage)
+window.addEventListener('hashchange',locate)
+locate()
+</script>
+</body>
+</html>

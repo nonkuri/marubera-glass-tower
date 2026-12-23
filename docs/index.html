@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="description" content="小説『白帽子の魔女と硝子塔の双子たち』の舞台を巡る建築図版集。マルベラの水路、砂時計亭の食堂、硝子塔の書庫や地下室を、17地点の360°ビューと断面図でご覧ください。">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="./ui/tower.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>硝子塔とマルベラ　建築図版集</title>
+<link rel="stylesheet" href="./ui/book.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M3 15v6h6"/></symbol>
+<symbol id="exit" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><ellipse cx="12" cy="12" rx="4.1" ry="9.3"/><path d="M2.7 12h18.6M5 6.4q7 2.6 14 0M5 17.6q7-2.6 14 0"/></symbol>
+<symbol id="external" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 20V12l9-5m-9 5L3 7"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol>
+</svg>
+<div class="page">
+<header>
+<a class="brand" href="#M35" aria-label="表紙に戻る">
+<svg class="crest" aria-hidden="true" width="46" height="65" viewBox="0 0 46 65" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M23 0v8M11 20 23 7l12 13H11Zm2 0 1 33-4 7h26l-4-7 1-33M16 20l7-13 7 13m-9 39v-5l2-3 2 3v5M9 63h28M14 27h18m-15 0v-2q0-2 2-2t2 2v2m4 0v-2q0-2 2-2t2 2v2M17 50V35l2-4 2 4v13m4 0V35l2-4 2 4v15"/><circle cx="23" cy="6" r="1.1" fill="currentColor"/></svg>
+<div><span>白帽子の魔女と硝子塔の双子たち</span><h1>硝子塔とマルベラ</h1></div></a>
+<div class="utilities">
+<a class="compareLink" href="./walk.html">散策図</a>
+<a id="detailCompare" class="compareLink" href="./compare.html">細部を比較</a>
+<button id="helpBtn" class="help">ご案内</button>
+<a href="./tower.html" class="native" title="外観と内部を32方向から見比べる"><svg aria-hidden="true"><use href="#cube"/></svg><span>塔の立面</span></a>
+</div>
+</header>
+<nav aria-label="見たい場所を選ぶ"><div id="chapters"></div><button class="all" id="allBtn" title="画像の一覧を表示"><svg><use href="#grid"/></svg><span>一覧</span></button></nav>
+<main>
+<div class="viewer">
+<section id="stage" tabindex="0" aria-label="画像と360度の操作" data-mode="still">
+<div id="scene">
+<img id="photo" alt="大運河と硝子塔" draggable="false" fetchpriority="high">
+<canvas id="panoview" hidden aria-label="ドラッグして見回す"></canvas>
+<canvas id="cpuview" hidden aria-label="ドラッグして見回す"></canvas>
+</div>
+<div id="levels" hidden></div>
+<div id="pieces" hidden></div>
+<div id="stations" hidden></div>
+<button id="plot" class="maptools" hidden aria-pressed="false"><svg><use href="#globe"/></svg>撮影地点</button>
+<a id="locate" class="maptools" hidden href="#M32"></a>
+<div class="stagenote" id="live" hidden role="status"></div>
+<div id="loading" hidden>読み込み中</div>
+<button class="overlay prev" data-go="-1" aria-label="前の視点"><svg class="rev"><use href="#arrow"/></svg></button>
+<button class="overlay next" data-go="1" aria-label="次の視点"><svg><use href="#arrow"/></svg></button>
+<div class="tools">
+<button id="out" aria-label="縮小" title="縮小">−</button>
+<button id="recenter" aria-label="表示を戻す" title="表示を戻す"><svg><use href="#reset"/></svg></button>
+<button id="in" aria-label="拡大" title="拡大">＋</button>
+<button id="expand" aria-label="画面いっぱいに表示" title="画面いっぱいに表示"><svg><use id="expicon" href="#full"/></svg></button>
+</div>
+</section>
+<aside aria-live="polite">
+<div class="turn">
+<div class="chlabel"><span id="chname">大運河</span><span class="sep">／</span><b id="count">01</b><span class="of"> / <span id="total">12</span></span></div>
+<div class="moves"><button class="round" data-go="-1" aria-label="前の視点"><svg class="rev"><use href="#arrow"/></svg></button><button class="round" data-go="1" aria-label="次の視点"><svg><use href="#arrow"/></svg></button></div>
+</div>
+<div class="description">
+<h2 id="title">大運河と硝子塔</h2>
+<p id="desc"></p>
+<div class="subhead"><span id="extra"></span><a id="nearCompare" hidden></a><a id="original" href="./gallery/M35.avif" target="_blank" rel="noopener">原寸画像<svg><use href="#external"/></svg></a></div>
+</div>
+<div class="related">
+<h3 id="connect">この場所を別の角度から</h3>
+<div id="links"></div>
+</div>
+</aside>
+</div>
+<div class="stripShell"><div id="strip" aria-label="選択中の章の画像"></div></div>
+</main>
+<footer><span>自由都市マルベラ　<span class="slender">｜</span>　建築資料　第4版</span><span>Blender 5.3　/　Cycles　<span class="slender">·</span>　54 景　<span class="slender">·</span>　10 平面　<span class="slender">·</span>　17 全天球　<span class="slender">·</span>　10 分解図　<span class="slender">·</span>　24 細部</span></footer>
+</div>
+<dialog id="sheet" aria-labelledby="sheetTitle"><div class="dialogHead"><h2 id="sheetTitle">視点の一覧</h2><button class="close" aria-label="閉じる"><svg><use href="#exit"/></svg></button></div><div id="index"></div></dialog>
+<dialog id="help" aria-labelledby="helpTitle">
+<div class="dialogHead"><h2 id="helpTitle">硝子塔を巡る</h2><button class="close" aria-label="閉じる"><svg><use href="#exit"/></svg></button></div>
+<div class="manual">
+<h3>大運河と旧市街</h3><p>塔の南を大きく回る大運河から始まります。<a href="./walk.html">散策図</a>の番号で、地図と実際の眺めを見比べられます。「潟の全図を開く」では丘の館や旧税関まで見渡せます。<a href="./city.html">初版と第4版を見比べる</a>では、真上や南東の空から同じ範囲を見比べられます。</p>
+<h3>眺めを選ぶ</h3><p>上の見出しか「一覧」から選びます。前後の画像へは左右キーでも移動できます。画像の操作ボタンで拡大、縮小、表示のリセット、全画面表示ができます。全画面から戻るには Esc キーを押します。</p>
+<h3>部屋の中で見回す</h3><p>「360°」で画像をドラッグすると、正面から背後、天井や足元まで見渡せます。拡大は＋ボタンかホイールを使います。矢印キーは視線の移動、Shift と左右キーは前後の視点です。</p>
+<h3>建物を調べる</h3><p>「塔の細部」では、玄関の引手、革装の本、屋根の小屋組から床の鍵穴まで近くで見られます。「縦断面」の全体図では各階の名前から平面図へ移動できます。平面は上が北、高さの基準は中庭の石畳です。フレーム表示は Blender のシーンと現在フレームの番号に対応します。</p>
+<h3>砂時計亭の目印</h3><p>「砂時計亭」の章は玄関から始まります。<a href="./inn.html">宿の一階の平面図</a>の番号から各席の眺めを選べます。帳場の鍵を数えたり、食堂で今夜の煮込みをのぞいたりできます。<a href="./compare.html">beforeとの比較</a>では、同じ玄関に大きさの違う砂時計を掛け替えて見られます。</p>
+<h3>正門の橋を見上げる</h3><p><a href="./bridge.html">石橋の組み方を比べる</a>で、塔の正門、砂時計橋、銀貨橋の新旧の姿を重ねて見られます。<a href="./bridge.html#S06">正門の石橋の分解模型</a>では、両側の壁石と階段を外して輪石を見られます。</p>
+<h3>撮影地点を確かめる</h3><p>360度の画面で「街区図」または「この階の平面」を押すと、撮影地点を丸印で表示します。丸印を押すと、その場からの眺めに戻ります。図の左上にある「撮影地点」で印を消せます。<a href="#M32" id="mapLink">街区図を開く</a>　<a href="./walk.html">散策図で道順を見る</a></p>
+<h3>塔の外観と内部を見比べる</h3><p><a href="./tower.html">硝子塔の立面</a>で、塔を左右にドラッグすると方角が変わります。中央の表示から階を選ぶと、その高さの室内と平面図を開けます。<a href="#M53" class="here">地下二層の断面</a>もご覧ください。</p>
+<p class="minor">造形と寸法は小説と美術案をもとにした設計案です。原寸画像は制作時と同じ縦横のピクセル数で表示できます。</p>
+</div></dialog>
+<noscript><p>画像の切り替えには JavaScript を有効にしてください。</p></noscript>
+<script src="./ui/cards.js"></script><script src="./ui/panorama.js"></script><script src="./ui/visit.js"></script>
+</body></html>
