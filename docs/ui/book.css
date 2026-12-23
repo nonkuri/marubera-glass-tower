@@ -183,3 +183,9 @@ button:focus-visible,a:focus-visible{outline:2px solid #ae652c;outline-offset:3p
 @media(max-width:390px){.brand .crest{display:none}.native svg{display:none}.brand span{letter-spacing:0}.utilities{gap:10px}.brand h1{font-size:1.19rem}}
 @media(max-width:345px){.brand span{font-size:.6rem}.brand h1{font-size:1.12rem}.utilities{gap:7px}.native{padding:7px}.help{padding:5px 0}}
 @media(min-width:856px) and (max-width:1170px){#desc{line-height:1.72}}
+
+/* Reflow the chapter rail as the width narrows. */
+#chapters{min-width:0;gap:clamp(14px,calc(7vw - 72px),38px)}
+@media(min-width:856px) and (max-width:1240px){#chapters button{gap:4px;font-size:.875rem}}
+@media(min-width:781px) and (max-width:990px){.utilities{gap:14px}.utilities a{font-size:.8125rem}}
+@media(max-width:585px){#chapters{gap:15px}#chapters button{gap:4px}}

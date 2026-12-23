@@ -6,6 +6,7 @@
 /docs/*
 !/docs/.nojekyll
 !/docs/index.html
+!/docs/garden.html
 !/docs/bridge.html
 !/docs/city.html
 !/docs/compare.html

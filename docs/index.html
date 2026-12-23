@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="ja"><head>
 <meta charset="utf-8">
-<meta name="description" content="小説『白帽子の魔女と硝子塔の双子たち』の舞台を巡る建築図版集。マルベラの水路、砂時計亭の食堂、硝子塔の書庫や地下室を、17地点の360°ビューと断面図でご覧ください。">
+<meta name="description" content="小説『白帽子の魔女と硝子塔の双子たち』の舞台を巡る建築図版集。ハーゼンクロウ邸の薔薇園、マルベラの水路、砂時計亭の食堂、硝子塔の書庫や地下室を、17地点の360°ビューと断面図でご覧ください。">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/svg+xml" href="./ui/tower.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>硝子塔とマルベラ　建築図版集</title>
-<link rel="stylesheet" href="./ui/book.css">
+<link rel="stylesheet" href="./ui/book.css?v=6">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -27,6 +27,7 @@
 <div><span>白帽子の魔女と硝子塔の双子たち</span><h1>硝子塔とマルベラ</h1></div></a>
 <div class="utilities">
 <a class="compareLink" href="./walk.html">散策図</a>
+<a class="compareLink" href="./garden.html">薔薇園へ</a>
 <a id="detailCompare" class="compareLink" href="./compare.html">細部を比較</a>
 <button id="helpBtn" class="help">ご案内</button>
 <a href="./tower.html" class="native" title="外観と内部を32方向から見比べる"><svg aria-hidden="true"><use href="#cube"/></svg><span>塔の立面</span></a>
@@ -75,13 +76,14 @@
 </div>
 <div class="stripShell"><div id="strip" aria-label="選択中の章の画像"></div></div>
 </main>
-<footer><span>自由都市マルベラ　<span class="slender">｜</span>　建築資料　第4版</span><span>Blender 5.3　/　Cycles　<span class="slender">·</span>　54 景　<span class="slender">·</span>　10 平面　<span class="slender">·</span>　17 全天球　<span class="slender">·</span>　10 分解図　<span class="slender">·</span>　24 細部</span></footer>
+<footer><span>自由都市マルベラ　<span class="slender">｜</span>　建築資料　第6版</span><span>Blender 5.3　/　Cycles　<span class="slender">·</span>　70 景　<span class="slender">·</span>　10 平面　<span class="slender">·</span>　17 全天球　<span class="slender">·</span>　10 分解図　<span class="slender">·</span>　24 細部</span></footer>
 </div>
 <dialog id="sheet" aria-labelledby="sheetTitle"><div class="dialogHead"><h2 id="sheetTitle">視点の一覧</h2><button class="close" aria-label="閉じる"><svg><use href="#exit"/></svg></button></div><div id="index"></div></dialog>
 <dialog id="help" aria-labelledby="helpTitle">
 <div class="dialogHead"><h2 id="helpTitle">硝子塔を巡る</h2><button class="close" aria-label="閉じる"><svg><use href="#exit"/></svg></button></div>
 <div class="manual">
 <h3>大運河と旧市街</h3><p>塔の南を大きく回る大運河から始まります。<a href="./walk.html">散策図</a>の番号で、地図と実際の眺めを見比べられます。「潟の全図を開く」では丘の館や旧税関まで見渡せます。<a href="./city.html">初版と第4版を見比べる</a>では、真上や南東の空から同じ範囲を見比べられます。</p>
+<h3>丘の館と薔薇園</h3><p><a href="#M56" class="here">水辺の馬車道</a>から葡萄畑の脇を上ると、ハーゼンクロウ邸の正門に着きます。<a href="./garden.html">薔薇の庭を歩く</a>では、庭園案内図から茶会の芝生や木陰の長椅子へ移れます。<a href="./garden.html#M70">庭園平面</a>の左下で第5版と第6版を切り替えられます。</p>
 <h3>眺めを選ぶ</h3><p>上の見出しか「一覧」から選びます。前後の画像へは左右キーでも移動できます。画像の操作ボタンで拡大、縮小、表示のリセット、全画面表示ができます。全画面から戻るには Esc キーを押します。</p>
 <h3>部屋の中で見回す</h3><p>「360°」で画像をドラッグすると、正面から背後、天井や足元まで見渡せます。拡大は＋ボタンかホイールを使います。矢印キーは視線の移動、Shift と左右キーは前後の視点です。</p>
 <h3>建物を調べる</h3><p>「塔の細部」では、玄関の引手、革装の本、屋根の小屋組から床の鍵穴まで近くで見られます。「縦断面」の全体図では各階の名前から平面図へ移動できます。平面は上が北、高さの基準は中庭の石畳です。フレーム表示は Blender のシーンと現在フレームの番号に対応します。</p>
@@ -89,8 +91,8 @@
 <h3>正門の橋を見上げる</h3><p><a href="./bridge.html">石橋の組み方を比べる</a>で、塔の正門、砂時計橋、銀貨橋の新旧の姿を重ねて見られます。<a href="./bridge.html#S06">正門の石橋の分解模型</a>では、両側の壁石と階段を外して輪石を見られます。</p>
 <h3>撮影地点を確かめる</h3><p>360度の画面で「街区図」または「この階の平面」を押すと、撮影地点を丸印で表示します。丸印を押すと、その場からの眺めに戻ります。図の左上にある「撮影地点」で印を消せます。<a href="#M32" id="mapLink">街区図を開く</a>　<a href="./walk.html">散策図で道順を見る</a></p>
 <h3>塔の外観と内部を見比べる</h3><p><a href="./tower.html">硝子塔の立面</a>で、塔を左右にドラッグすると方角が変わります。中央の表示から階を選ぶと、その高さの室内と平面図を開けます。<a href="#M53" class="here">地下二層の断面</a>もご覧ください。</p>
-<p class="minor">造形と寸法は小説と美術案をもとにした設計案です。原寸画像は制作時と同じ縦横のピクセル数で表示できます。</p>
+<p class="minor">造形と寸法は小説と美術案をもとにした設計案です。「原寸画像」で各図の配信用画像を別タブに開きます。</p>
 </div></dialog>
 <noscript><p>画像の切り替えには JavaScript を有効にしてください。</p></noscript>
-<script src="./ui/cards.js"></script><script src="./ui/panorama.js"></script><script src="./ui/visit.js"></script>
+<script src="./ui/cards.js?v=6"></script><script src="./ui/panorama.js"></script><script src="./ui/visit.js?v=6"></script>
 </body></html>

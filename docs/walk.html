@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head>
 <meta charset="utf-8">
-<meta name="description" content="砂時計亭、硝子塔、東の市場、北の時計塔、銀貨橋の5か所を図と全天球の眺めで巡る。">
+<meta name="description" content="砂時計亭、硝子塔、東の市場、北の時計塔、銀貨橋の5か所を散策図と360°の眺めで巡る。マルベラ全図からは丘のハーゼンクロウ邸と薔薇園へ。">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" type="image/svg+xml" href="./ui/tower.svg"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>マルベラの散策図　｜　硝子塔とマルベラ</title>
@@ -54,10 +54,13 @@ footer{margin-top:clamp(18px,3.2vh,40px);padding-top:18px;border-top:1px solid v
 .chartTools button:hover{background:#f3ebd8}.chartTools button:disabled{color:#9aab9d;cursor:auto}
 @media(max-width:920px){.controls{flex-wrap:wrap;gap:9px}.suite{margin-left:auto}#wideMap{font-size:13px}}
 @media(max-width:686px){.chartTools{justify-content:center;padding:9px 0}.chartTools>span{display:none}.chartTools>div{gap:5px}.chartTools button{padding:5px 12px;min-width:39px}#citychart header{padding:9px 10px;gap:9px}#citychart header h2{font-size:16px;letter-spacing:0}#citychart a,#citychart button{font-size:12px}#finish{padding:7px 8px}.suite{justify-content:space-between;width:100%;gap:8px}#wideMap{font-size:12px}}
+@media(max-width:810px){.chartTools>span{display:none}.chartTools{justify-content:center}}
+@media(max-width:575px){.sub{gap:10px}.sub a:nth-child(2){display:inline}.chartTools button{padding:5px 9px}.chartTools>div{gap:4px}}
+@media(max-width:380px){.sub a:nth-child(2){display:none}#citychart header a[target]{display:none}.chartTools button{min-width:32px;padding:5px 7px}}
 </style></head>
 <body><main>
 <header><div class="titlebox"><svg viewBox="0 0 40 52" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M20 0v9m-2-1h4m-16 12L20 7l14 13zm2 0 2 26-4 5h28l-4-5 2-26M10 46h20M16 20l1 26M24 20l-1 26"/><circle cx="20" cy="15" r="1.4"/></svg><div><p>白帽子の魔女と硝子塔の双子たち</p><h1>マルベラの散策図</h1></div></div>
-<nav class="sub"><a href="./city.html">初版と比較</a><a href="./#M35">街と塔を見る </a></nav></header>
+<nav class="sub"><a href="./city.html">初版と比較</a><a href="./garden.html">薔薇園へ</a><a href="./index.html#M35">街と塔を見る</a></nav></header>
 <div class="controls"><nav class="chooser" id="chooser" aria-label="場所"></nav><div class="suite"><button type="button" id="wideMap" aria-haspopup="dialog">潟の全図を開く</button><div class="switch" role="group" aria-label="地図の種類"><button data-bg="plan" aria-pressed="true">散策図</button><button data-bg="sat" aria-pressed="false">真上からの眺め</button></div></div></div>
 <div class="layout"><section aria-label="塔周辺の地図">
 <div id="map" data-bg="plan">
@@ -2013,15 +2016,17 @@ footer{margin-top:clamp(18px,3.2vh,40px);padding-top:18px;border-top:1px solid v
 <footer><span>道順は模型で歩ける経路の一例です。第1話で徒歩約十五分の砂時計亭から三日月堂までは、模型では短くまとめています。</span><a href="./maps/marubera.svg" target="_blank" rel="noopener">潟の全図を原寸で開く</a></footer>
 </main><dialog id="citychart" aria-labelledby="chartheader">
 <header><h2 id="chartheader">マルベラ全図</h2>
+<a href="./garden.html">薔薇園へ</a>
 <a href="./maps/marubera.svg" target="_blank" rel="noopener">SVG を開く</a>
 <button id="finish" aria-label="全図を閉じる" type="button">閉じる　×</button></header>
 <div class="sheetArea" id="plotArea" tabindex="0" aria-label="地図をドラッグして移動。番号から景色を表示。">
-<img draggable="false" id="allLands" alt="全島と外港、丘の等高線と館、八つの目印を示す全図">
+<img draggable="false" id="allLands" alt="全島と外港、南東の丘の館と薔薇園、八つの目印を示す全図">
 </div>
 <div class="chartTools"><span>ドラッグで移動　・　番号を選ぶとその場所へ</span><div>
 <button type="button" id="less" aria-label="全図を縮小">−</button>
 <button type="button" id="more" aria-label="全図を拡大">＋</button>
 <button type="button" id="oldtown">塔の周辺</button>
+<button type="button" id="hilltop" aria-label="丘の館と薔薇園を拡大">丘の館</button>
 <button type="button" id="whole">全体</button>
 </div></div></dialog>
 
@@ -2035,7 +2040,7 @@ const stops=[
 ['銀貨橋','大運河の西岸','砂時計亭の西で大運河を渡る石橋。両側に並ぶ店の屋根が階段に沿って上がり、中央のひときわ高いアーチの下を舟がくぐる。','M36','P16','宵の銀貨橋','M48','砂時計亭の西で対岸へ渡る商店橋。',-55.49,-51.87,[]]
 ];
 const el=id=>document.getElementById(id);
-const link=id=>'./#'+id;
+const link=id=>'./index.html#'+id;
 const pins=[],items=[],legs=['#bc3c16','#006862','#63345a'];
 const setBase=val=>{
   el('map').dataset.bg=val;
@@ -2065,7 +2070,7 @@ function showHash(){selectSpot(/^#[1-5]$/.test(location.hash)?Number(location.ha
 window.addEventListener('hashchange',showHash);showHash();
 const dialog=el('citychart'),ap=el('plotArea'),paper=el('allLands'),touches=new Map();
 let canvasWidth=980,canvasHeight=700,fit=1,zoom=1,ox=0,oy=0,pinch=0,tap=null;
-const marks=[[-27,-62],[11.6,5.8],[49.5,5],[-29.2,32],[-55,-42.38],[-27.7,55],[-117.5,103.1],[130,-224]];
+const marks=[[-27,-62],[11.6,5.8],[49.5,5],[-29.2,32],[-55,-42.38],[-27.7,55],[-117.5,103.1],[139,-236]];
 const clamp=(v,m,M)=>Math.max(m,Math.min(M,v));
 function paint(){
  const w=980*fit*zoom,h=700*fit*zoom;
@@ -2083,9 +2088,9 @@ function magnify(f,u=canvasWidth/2,v=canvasHeight/2){
  const old=zoom;zoom=clamp(old*f,1,15);
  ox=u-(u-ox)*zoom/old;oy=v-(v-oy)*zoom/old;paint();
 }
-function zoomTown(){
- zoom=clamp(Math.min(canvasWidth/215,canvasHeight/172)/fit,1,14);
- ox=canvasWidth/2-528*fit*zoom;oy=canvasHeight/2-370*fit*zoom;paint();
+function showDistrict(x,y,w,h){
+ zoom=clamp(Math.min(canvasWidth/w,canvasHeight/h)/fit,1,15);
+ ox=canvasWidth/2-x*fit*zoom;oy=canvasHeight/2-y*fit*zoom;paint();
 }
 el('wideMap').onclick=()=>{
  if(!paper.hasAttribute('src'))paper.src='./maps/marubera.svg';
@@ -2093,7 +2098,9 @@ el('wideMap').onclick=()=>{
 };
 dialog.addEventListener('close',()=>{touches.clear();tap=null;pinch=0});
 el('finish').onclick=()=>dialog.close();
-el('whole').onclick=resetChart;el('oldtown').onclick=zoomTown;
+el('whole').onclick=resetChart;
+el('oldtown').onclick=()=>showDistrict(528,370,215,172);
+el('hilltop').onclick=()=>showDistrict(645.82,606.69,132,130);
 el('less').onclick=()=>magnify(1/1.6);el('more').onclick=()=>magnify(1.6);
 new ResizeObserver(()=>{if(!dialog.open||ap.clientWidth<=0||ap.clientHeight<=0||(ap.clientWidth===canvasWidth&&ap.clientHeight===canvasHeight))return;
  const cx=(canvasWidth/2-ox)/fit/zoom,cy=(canvasHeight/2-oy)/fit/zoom;
@@ -2134,7 +2141,7 @@ ap.addEventListener('pointerup',e=>{
  const [u,v]=here(e);touches.delete(e.pointerId);
  if(tap&&Math.hypot(u-tap[0],v-tap[1])<=5){
    const k=spotAt(u,v);
-   if(k>=0){dialog.close();if(k<5)items[k].click();else location.href=link(['M40','M14','M13'][k-5]);}
+   if(k>=0){dialog.close();if(k<5)items[k].click();else location.href=link(['M40','M14','M55'][k-5]);}
    else if(zoom<1.1)magnify(2.3,u,v);
  }
  tap=null;pinch=0;

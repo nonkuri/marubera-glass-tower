@@ -8,9 +8,9 @@
  const targets={P17:[0,-26,89],P16:[-1,8,83],P15:[0,2,89],P01:[0,29,91],P02:[-3,30,89],P03:[-3,9,88],P04:[0,3,78],P05:[3,11,78],P06:[0,6,86],P07:[-2,1,80],P08:[0,-18,79],P09:[-116,-5,76],P10:[0,0,78],P11:[10,-27,86],P12:[0,-3,78],P13:[0,-9,73],P14:[-7,25,79]};
  const elevation=n=>(n<0?'−':n>0?'+':'')+Math.abs(n).toFixed(3)+' m';
  const file=id=>id[0]==='A'?'./floors/'+id+'.avif':id[0]==='P'?'./pano/'+id+'.avif':id[0]==='H'?'./plans/'+id+'.avif':'./gallery/'+id+'.avif';
- const type=id=>id[0]==='P'?'pano':id[0]==='H'?'plan':id==='A10'||+id.slice(1)>=50?'cut':'still';
+ const type=id=>id[0]==='P'?'pano':id[0]==='H'?'plan':id==='A10'||(id[0]==='M'&&+id.slice(1)>=50&&+id.slice(1)<=54)?'cut':'still';
  const kind=id=>id[0]==='D'?'05':({pano:'03',plan:'04',cut:'02',still:'01'})[type(id)];
- const tag=id=>id[0]==='D'?'細部':id[0]==='A'?'分解':({pano:'360°',plan:'平面',cut:'断面',still:'眺め'})[type(id)];
+ const tag=id=>id==='M70'?'平面':id[0]==='D'?'細部':id[0]==='A'?'分解':({pano:'360°',plan:'平面',cut:'断面',still:'眺め'})[type(id)];
  const make=(node,props)=>Object.assign(document.createElement(node),props);
  let chapter=-1,current='',mode='still',index=0,zoom=1,tx=0,ty=0;
  let pnt=null,panActive=false,timer=0,gridReady=false,serial=0;
@@ -33,7 +33,12 @@
     const place=pointMap.get(current);
     const room=['M19','D14','D19','D20','D21','D22','D23','D24'].includes(current);
     const tower=({"M01":1,"M02":1,"M04":1,"M05":1,"M06":2,"M07":6,"M08":6,"M09":8,"M20":1,"M22":1,"M23":9,"M25":3,"M27":1,"M34":9,"M50":6,"M51":8,"M52":2,"M54":4,"D01":1,"D02":1,"D03":1,"D04":6,"D05":2,"D06":4,"D07":6,"D08":6,"D09":7,"D10":8,"D11":9,"D12":9,"A01":4,"A04":1,"A05":2,"A06":4,"A07":6,"A08":8,"A09":9,"A10":3})[current];
-    locate.hidden=!place&&!room&&!tower;plot.hidden=!maps[current];
+    const garden=current[0]==='M' && Number(current.slice(1))>=55;
+    locate.hidden=!place&&!room&&!tower&&!garden;
+    if(garden){
+       locate.href='./garden.html#'+(Number(current.slice(1))<61?'M70':current);
+       locate.textContent=current==='M70'?'第5版と比較':'庭園案内図';
+    }plot.hidden=!maps[current];
     if(tower){locate.href='./tower.html#f='+tower;locate.textContent='塔を回して見る';}
     if(room){locate.href='./inn.html#'+current;locate.textContent='一階の間取り';}
     if(place){
@@ -231,6 +236,9 @@
     const atBridge=['M03','M12','M22','M36'].includes(id);
     comp.href='./compare.html#'+(cmp.includes(id)?id:atInn?'M19':'M08');
     comp.textContent=atInn?'看板を比較':'細部を比較';
+    if(id[0]==='M'&&num>=55){
+       comp.href='./garden.html#M70';comp.textContent='庭を比較';
+    }
     near.hidden=!atBridge&&!atInn&&!cmp.includes(id);
     near.href=atBridge?'./bridge.html#'+id:comp.getAttribute('href');
     near.classList.toggle('bridge',atBridge);

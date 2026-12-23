@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="./ui/tower.svg">
+<meta name="description" content="『白帽子の魔女と硝子塔の双子たち』第9話の舞台を十の眺めで巡る。白い砂利道から薔薇のアーチ、芝生の茶会、南庭の木陰へ。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>薔薇の庭を歩く　｜　ハーゼンクロウ邸　｜　マルベラと硝子塔</title>
+<style>
+:root {
+  --paper:#faf7ef; --ink:#26372f; --wine:#872e45; --olive:#606659; --faint:#d8d3c4;
+  --mincho:"Yu Mincho","Hiragino Mincho ProN","MS PMincho",serif;
+  --rail:clamp(280px,21.7vw,374px); --gap:clamp(22px,2.4vw,48px);
+}
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.65 "Yu Gothic UI","Hiragino Sans",Meiryo,sans-serif }
+figure,h1,h2,p { margin:0 }
+button,a { font:inherit; color:inherit; cursor:pointer; touch-action:manipulation }
+button { border:0; padding:0; background:none }
+a { text-underline-offset:.35em; text-decoration-color:#b99596 }
+a:hover { text-decoration-color:currentColor }
+:focus-visible { outline:3px solid var(--wine); outline-offset:3px }
+svg { display:block }
+main { width:min(94vw,1880px,max(1080px,calc(150vh - 277px + var(--rail) + var(--gap)))); margin:auto }
+header,footer,.folio,.step,figcaption,.key,.mapHead,.expand { display:flex; align-items:center }
+header,footer,.mapHead { justify-content:space-between }
+header { gap:12px; padding:clamp(10px,1.8vh,25px) 0; border-bottom:1px solid #998d75 }
+.folio { gap:clamp(12px,1.4vw,25px) }
+#rose { width:clamp(64px,7vw,110px); height:clamp(60px,8.5vh,92px) }
+.imprint { color:var(--wine); font-size:12px; letter-spacing:.13em; font-weight:500 }
+h1,h2,.mapHead h2,.estate { font-family:var(--mincho); font-weight:600 }
+h1 { font-size:clamp(26px,2.26vw,40px); letter-spacing:.11em; line-height:1.35 }
+.estate { font-size:clamp(14px,1.2vw,19px); color:var(--olive); font-weight:500; border-left:1px solid #bdb5a4; margin-left:1.25em; padding-left:1.24em; letter-spacing:.09em }
+.step { gap:16px }
+.step button { display:grid; place-items:center; width:44px; height:44px; border:1px solid #bfb9ab; border-radius:50%; color:var(--wine) }
+.step button:hover { background:var(--wine); color:var(--paper); border-color:var(--wine) }
+.step svg { fill:none; stroke:currentColor; stroke-width:1.4 }
+.count { color:var(--olive); font:17px Georgia,serif; white-space:nowrap; letter-spacing:.04em }
+#current { color:var(--wine); font-size:23px }
+.count i { color:#ad9e87; font-size:18px; padding:0 .47em }
+article { display:grid; grid-template-columns:minmax(0,1fr) var(--rail); gap:var(--gap); margin:clamp(15px,2.2vh,30px) 0 clamp(14px,2vh,26px) }
+figure,aside { min-width:0 }
+.photo,.map { width:100%; aspect-ratio:3/2; position:relative; background:#e9e5d9; isolation:isolate }
+.photo { touch-action:pan-y pinch-zoom }
+.photo img,.map img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:block; user-select:none }
+#notice { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); padding:6px 15px; color:var(--ink); background:var(--paper); text-align:center; font-size:14px; pointer-events:none }
+figcaption { gap:14px; padding-top:clamp(12px,1.65vh,20px); justify-content:space-between; align-items:baseline }
+#title { line-height:1.5; font-size:clamp(21px,1.65vw,29px); letter-spacing:.08em }
+#note { margin-top:.15em; font-size:clamp(14px,1.01vw,17px); color:#4d564d; line-height:1.8; letter-spacing:.03em; text-wrap:pretty }
+#full { color:var(--wine); flex-shrink:0; font-size:14px; display:inline-flex; align-items:center; gap:6px; white-space:nowrap }
+aside { display:flex; flex-direction:column; gap:clamp(12px,1.95vh,24px) }
+.mapHead { gap:8px; padding-bottom:10px }
+.mapHead h2 { font-size:18px; letter-spacing:.16em; line-height:1.5 }
+.expand { color:var(--wine); gap:7px; font-size:13px; padding:4px 0 }
+.expand:hover { text-decoration:underline; text-underline-offset:.3em }
+#full svg,.expand svg { fill:none; stroke:currentColor; stroke-width:1.4 }
+.pins,.leaders { position:absolute; inset:0; width:100%; height:100% }
+.pins { pointer-events:none }
+#plans { display:flex;position:absolute;left:2%;bottom:3%;box-shadow:0 2px 8px #140f0b45;background:var(--paper);border:2px solid var(--paper);font:14px/1.4 "Yu Gothic UI",Meiryo,sans-serif }
+#plans button { padding:7px clamp(9px,1.1vw,18px); color:var(--wine);letter-spacing:.08em }
+#plans button:hover { background:#f0e8df }
+#plans button[aria-pressed=true] { color:white;background:var(--wine) }
+#plans button:focus-visible { outline-color:#f2c688;outline-offset:-3px }
+@media(max-width:650px) { #plans { font-size:13px } #plans button { padding:7px 9px } }
+.leaders { overflow:visible; pointer-events:none }
+.pin { position:absolute; pointer-events:auto; display:grid; place-items:center; border-radius:50%; width:30px; height:30px; transform:translate(-50%,-50%); font:600 13px/1 Georgia,serif }
+.pin span { display:grid; place-items:center; width:23px; height:23px; border-radius:50%; color:#283b30; background:#fffaf0; border:1px solid #544233; box-shadow:0 1px 4px #1c1d17a1 }
+.pin[aria-pressed=true] span,.pin:hover span,.pin:focus-visible span,.pin.linked span { background:var(--wine); color:white; border:2px solid #fff7e6; width:28px; height:28px }
+.pin:focus-visible { outline:2px solid white; outline-offset:1px }
+.pin:hover,.pin:focus-visible { z-index:5 }
+#large .pin { width:38px; height:38px; font-size:16px }
+#large .pin span { width:31px; height:31px }
+#large .pin:hover span,#large .pin:focus-visible span { width:35px; height:35px }
+#index { border-top:1px solid #b1a691; flex:auto; display:grid; grid-template-rows:repeat(10,minmax(35px,1fr)) }
+.spot { position:relative; display:flex; align-items:center; gap:clamp(12px,1.1vw,20px); border-bottom:1px solid var(--faint); text-align:left; letter-spacing:.07em; font-size:clamp(14px,1.06vw,18px); padding:3px 9px; line-height:1.4 }
+.spot b { font:italic 16px Georgia,serif; color:var(--wine); letter-spacing:.035em }
+.spot:hover,.spot.linked,.spot[aria-pressed=true] { background:#f0e8df; color:var(--wine) }
+.spot[aria-pressed=true] { box-shadow:inset 3px 0 var(--wine); font-weight:600 }
+.spot[aria-pressed=true]::after { content:""; width:6px; height:6px; transform:rotate(45deg); margin-left:auto; background:var(--wine) }
+footer { flex-wrap:wrap; border-top:1px solid #bbb19c; padding:12px 0 19px; gap:8px; font-size:13px; color:var(--olive); letter-spacing:.03em }
+footer strong { font-weight:500; font-family:var(--mincho); color:#4d4537; font-size:15px }
+.extra { color:var(--wine) }
+.key { gap:12px }
+kbd { font:14px Georgia,serif; color:var(--wine) }
+@media(max-width:1120px),(max-height:743px) {
+  #index { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(5,minmax(40px,1fr)) }
+  .spot { gap:7px; letter-spacing:.01em; padding:5px 7px; font-size:13px }
+  .spot b { font-size:14px }
+  .spot[aria-pressed=true]::after { display:none }
+}
+@media(min-width:901px) and (max-height:743px) {
+  main { width:min(95vw,max(1020px,calc(146vh - 223px + var(--rail) + var(--gap)))) }
+  #rose { height:54px }
+  header { padding:9px 0 }
+  article { margin:12px 0 }
+  figcaption { padding-top:9px }
+}
+@media(max-width:900px) {
+  main { width:min(93vw,800px) }
+  article { display:block }
+  aside { margin-top:18px; padding-top:14px; border-top:1px solid #b1a691; display:grid; grid-template-columns:1fr 1fr; gap:18px }
+  #index { grid-template-columns:1fr; grid-template-rows:repeat(10,minmax(34px,1fr)) }
+  .spot { font-size:14px; gap:12px }
+  .spot b { font-size:15px }
+  .step { gap:10px }
+  .step button { width:40px; height:40px }
+  .estate { display:block; margin:1px 0 0; padding:0; border:0; font-size:15px }
+  .key { display:none }
+  #rose { height:76px; width:82px }
+}
+@media(max-width:650px) {
+  header { padding:12px 0 }
+  h1 { font-size:clamp(20px,5.45vw,26px); letter-spacing:.05em }
+  .imprint { font-size:10px; letter-spacing:.04em }
+  .estate { font-size:13px; letter-spacing:.04em }
+  #rose { width:48px; height:57px }
+  .folio { gap:5px }
+  .step { display:grid; grid-template-columns:1fr 1fr; gap:3px 7px }
+  .count { grid-column:1/3; grid-row:1; text-align:center; font-size:13px }
+  #current { font-size:16px }
+  .step button { width:38px; height:38px }
+  article { margin-top:13px }
+  aside { display:block; padding-top:10px }
+  #index { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(5,minmax(44px,1fr)); margin-top:13px }
+  .spot { gap:8px; font-size:clamp(13px,3.6vw,16px); padding:7px }
+  .mapHead { padding-bottom:8px }
+  .mapHead h2 { font-size:17px }
+  figcaption { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 8px }
+  .story { display:contents }
+  #title { font-size:20px }
+  #full { grid-area:1 / 2; font-size:13px }
+  #note { grid-column:1/3; margin-top:0; font-size:14px }
+  #large .pin { width:30px; height:30px; font-size:13px }
+  #large .pin span { width:24px; height:24px }
+  footer strong { display:block; font-size:14px; margin-bottom:3px }
+  footer { font-size:12px }
+}
+@media(max-width:366px) {
+  #rose { display:none }
+  .spot { gap:5px; font-size:12px }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="folio">
+      <svg id="rose" viewBox="0 0 102 93" aria-hidden="true" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">
+        <g fill="#637453" stroke="#455539">
+          <path d="M16 89Q40 62 55 33M30 71Q19 52 22 34M35 66Q59 59 75 70M51 43Q71 44 83 27" fill="none" stroke-width="1.8"/>
+          <path d="M23 53Q14 50 12 42L10 43L9 35L7 36Q9 28 5 20L18 28L18 26L23 33L24 31Q29 43 23 53ZM41 64Q49 51 57 52L56 50Q65 51 72 46Q69 53 63 59L65 60L58 62L59 64Q52 67 41 64ZM26 76Q19 77 13 70L12 72L8 66L6 67L1 56L14 60L14 58L20 63L20 61Q26 66 26 76Z"/>
+          <path fill="#8c9767" d="M57 64Q69 61 74 66L74 64L80 70L82 69Q88 78 93 80Q84 79 76 80L77 78L69 77L70 75Q61 73 57 64ZM66 41Q75 36 84 40L84 38Q91 41 99 40Q90 47 84 48L85 49Q73 51 66 41Z"/>
+          <path stroke="#dfd7a6" stroke-width=".78" fill="none" d="M8 24L22 50M12 42L20 45L23 37M43 63L68 49M53 57L54 54M56 56L63 56M5 60L24 74L20 66M60 65Q72 72 88 78M73 71L72 67M69 42L94 42"/>
+        </g>
+        <g stroke="#812e43" fill="#c26d74">
+          <path d="M42 41Q28 37 29 27Q25 18 35 15Q34 7 46 8Q55 0 63 8Q72 6 74 17Q81 22 74 33Q70 43 59 42Q54 50 42 41Z"/>
+          <path fill="#e6a3a0" d="M42 39Q29 34 34 24Q31 18 40 16Q43 8 51 13Q60 6 64 14Q74 16 69 25Q72 35 59 37Q49 45 42 39Z"/>
+          <path fill="#a23c56" d="M44 30Q36 25 43 21Q43 14 52 16Q61 14 63 23Q67 28 56 32Q49 38 44 30Z"/>
+          <path fill="#f5b7aa" d="M38 22Q41 31 53 32Q45 24 53 20Q58 19 58 25Q57 29 51 26Q58 27 54 23Q48 26 56 31Q61 19 68 19Q64 29 56 33Q49 37 43 34Q37 31 38 22Z"/>
+          <path fill="none" stroke-width=".94" d="M34 16Q43 15 44 20M53 15Q58 11 63 16M41 41Q57 43 64 34M32 31L35 35M68 37L74 28M60 20L63 17"/>
+          <path d="M78 32Q79 19 94 16Q93 31 82 33Z"/>
+          <path fill="#e1a39b" d="M80 29Q76 19 86 17L91 14Q91 21 80 29Z"/>
+          <path fill="#64724c" stroke="#455539" d="M75 24L80 31L91 29Q83 35 78 34Z"/>
+        </g>
+      </svg>
+      <div>
+        <p class="imprint"><a id="back" href="./index.html#M61">建築図版集</a>　／　<a href="./walk.html">散策図</a></p>
+        <h1>薔薇の庭を歩く<span class="estate">ハーゼンクロウ邸</span></h1>
+      </div>
+    </div>
+    <div class="step" role="group" aria-label="図版をめくる">
+      <button id="prev" type="button" aria-label="前の図版" title="前の図版（←）"><svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true"><path d="M21 9H2m7-7L2 9l7 7"/></svg></button>
+      <span class="count"><span id="current">01</span><i>/</i><span id="total">10</span></span>
+      <button id="next" type="button" aria-label="次の図版" title="次の図版（→）"><svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true"><path d="M1 9h19m-7-7 7 7-7 7"/></svg></button>
+    </div>
+  </header>
+  <article>
+    <figure aria-labelledby="title">
+      <div class="photo" id="photo">
+        <img id="image" alt="薔薇のアーチ" draggable="false">
+        <div class="pins" id="large" role="group" aria-label="大きな平面図から選ぶ" hidden></div>
+        <div id="plans" role="group" aria-label="同じ位置から見た庭園平面" hidden>
+          <button id="before" type="button" aria-pressed="false">第5版</button>
+          <button id="after" type="button" aria-pressed="true">第6版</button>
+        </div>
+        <div id="notice" role="status" hidden></div>
+      </div>
+      <figcaption>
+        <div class="story" aria-live="polite" aria-atomic="true">
+          <h2 id="title">薔薇のアーチ</h2>
+          <p id="note"></p>
+        </div>
+        <a id="full" target="_blank" rel="noopener">原寸で開く<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+      </figcaption>
+    </figure>
+    <aside aria-label="庭の見どころ">
+      <section>
+        <div class="mapHead">
+          <h2>庭園案内図</h2>
+          <button id="expand" class="expand" type="button">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg>拡大・比較
+          </button>
+        </div>
+        <div class="map">
+          <img id="map" alt="ハーゼンクロウ邸の庭園平面" draggable="false">
+          <div class="pins" id="small" role="group" aria-label="案内図の番号から選ぶ"></div>
+        </div>
+      </section>
+      <nav id="index" aria-label="図版の一覧"></nav>
+    </aside>
+  </article>
+  <footer>
+    <span><strong>第9話「慈善家貴族の招待状」より</strong>　六月の庭と茶会の舞台を描いた設計案</span>
+    <span class="extra"><a href="./index.html#M56">丘と馬車道</a>　<a href="./index.html#M55">主屋と前庭</a>　<a href="./index.html#M35">街と塔</a></span>
+    <span class="key"><span><kbd>← →</kbd>　前後へ</span><span><kbd>1–9・0</kbd>　図版を選択</span></span>
+  </footer>
+</main>
+<script>
+"use strict";
+// M70 の範囲（館のローカル座標、m）。point は見どころ、offset は小図の番号をずらす量。
+const extent = {left:-84, right:84, top:62, bottom:-50};
+const plates = [
+  {frame:61, title:"薔薇のアーチ", point:[-21,-14],
+   note:"白と薄紅、次は深紅、その先は杏色。つる薔薇のアーチを三つくぐると、館の玄関に出ます。"},
+  {frame:62, title:"庭園全景", point:[-3,1],
+   note:"上空から見渡すと、芝生の縁をたどる小道が、花の茂みの間を縫っていきます。"},
+  {frame:63, title:"白い砂利道", point:[1,-31], offset:[-5,-4],
+   note:"開け放たれた門から玄関へ、白い砂利道が緩やかな弧を描きます。両側に続くのは、色も咲き方もさまざまな薔薇です。"},
+  {frame:64, title:"芝生の茶会", point:[-32,19], offset:[-10,5],
+   note:"薔薇の生垣を背に、白い布を掛けた卓を芝生へ。十人ほどの客を迎える茶会のしつらえです。"},
+  {frame:65, title:"卓上の焼き菓子", point:[-27,15], offset:[4,-5],
+   note:"茶会の席に目線を下ろし、白いクロスの上に並ぶ焼き菓子を間近から眺めます。"},
+  {frame:66, title:"南窓からの眺め", point:[16,10],
+   note:"応接間の南窓から、クレマチスの絡む低い石塀と芝生を望みます。薔薇の間にジギタリスと青いデルフィニウムが咲いています。"},
+  {frame:67, title:"木陰の長椅子", point:[16,34], offset:[2,1],
+   note:"大きな木の下に、木の長椅子が一脚。傍らには庭師の籠と剪定鋏が残されています。"},
+  {frame:68, title:"六月の薔薇", point:[8,-21], offset:[4,2],
+   note:"白、薄紅、深紅、杏色の薔薇が咲く六月の庭。ひと枝に近づいて、花びらの重なりを眺めます。"},
+  {frame:69, title:"館と裏庭", point:[1,43], offset:[-3,1],
+   note:"裏庭から館を振り返ります。花壇の向こうに並ぶのが、庭を見晴らす南側の窓です。"},
+  {frame:70, title:"庭園平面",
+   note:"外塀の内側は主屋を含めて約8,680㎡。左下のボタンで第5版と同じ縮尺で見比べられます。番号を選ぶとその場所へ移ります。"}
+];
+const mapIndex = plates.findIndex(p=>p.frame===70);
+const oldPlan = {title:"庭園平面　旧敷地", note:"第5版では、門からすぐのところに玄関があり、建物の周囲に小さな花壇が並んでいました。第6版では、門の位置を保ったまま、主屋を24m奥へ移しました。",frame:"70_05"};
+const source = plate => "./gallery/M"+plate.frame+".avif";
+const $ = id => document.getElementById(id);
+const number = i => String(i+1).padStart(2,"0");
+const image = $("image"), notice = $("notice"), main = $("photo");
+let current = 0, timer, previousPlan = false;
+$("total").textContent = plates.length;
+$("map").src = source(plates[mapIndex]);
+function status() {
+  if (!image.complete) return;
+  clearTimeout(timer);
+  notice.hidden = !!image.naturalWidth;
+  notice.textContent = notice.hidden ? "" : "図版を読み込めません。再読み込みしてください。";
+}
+image.addEventListener("load",status);
+image.addEventListener("error",status);
+function select(index, reveal=false, old=false) {
+  const i = (index+plates.length)%plates.length, plate = old ? oldPlan : plates[i];
+  if (current!==i || old!==previousPlan || !image.hasAttribute("src")) {
+    current = i;
+    if(location.protocol!=="file:" && location.hash!=="#M"+plates[i].frame) history.replaceState(null,"","#M"+plates[i].frame);
+    previousPlan = old;
+    $("plans").hidden = i!==mapIndex;
+    $("before").setAttribute("aria-pressed",old);
+    $("after").setAttribute("aria-pressed",!old);
+    $("current").textContent = number(i);
+    $("title").textContent = plate.title;
+    $("note").textContent = plate.note;
+    $("back").href = "./index.html#M"+plates[i].frame;
+    $("full").href = source(plate);
+    $("full").setAttribute("aria-label",plate.title+"の原寸画像を新しいタブで開く");
+    image.alt = plate.title;
+    notice.hidden = true;
+    clearTimeout(timer);
+    timer = setTimeout(()=>{
+      if (image.complete) { status(); return; }
+      notice.textContent = "図版を読み込み中…";
+      notice.hidden = false;
+    },240);
+    image.src = source(plate);
+    $("large").hidden = old || i!==mapIndex;
+    document.querySelectorAll("button[data-index]").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.index)===i));
+    $("expand").setAttribute("aria-pressed",i===mapIndex);
+  }
+  if (reveal && main.getBoundingClientRect().top<0) {
+    document.querySelector("header").scrollIntoView({block:"start"});
+  }
+}
+function spot(i,style) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = style;
+  b.dataset.index = i;
+  b.setAttribute("aria-controls","photo");
+  b.addEventListener("click",()=>{
+    const fromLarge = b.parentNode.id==="large";
+    select(i,true);
+    if (fromLarge) $("next").focus({preventScroll:true});
+  });
+  function link(on) {
+    for (const item of document.querySelectorAll('[data-index="'+i+'"]')) item.classList.toggle("linked",on);
+  }
+  b.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse") link(true);});
+  b.addEventListener("pointerleave",()=>link(false));
+  b.addEventListener("click",()=>link(false));
+  return b;
+}
+for (const [i,plate] of plates.entries()) {
+  const b = spot(i,"spot"), n = document.createElement("b");
+  n.textContent = number(i);
+  b.append(n,plate.title);
+  $("index").append(b);
+}
+function makeMap(container) {
+  const W=extent.right-extent.left, H=extent.top-extent.bottom;
+  const svg = (name,attributes)=>{
+    const node=document.createElementNS("http://www.w3.org/2000/svg",name);
+    for(const [key,value] of Object.entries(attributes)) node.setAttribute(key,value);
+    return node;
+  };
+  const paths=svg("svg",{viewBox:"0 0 "+W+" "+H,class:"leaders","aria-hidden":"true"});
+  container.append(paths);
+  const pins=[];
+  for (const [i,plate] of plates.entries()) {
+    if(!plate.point) continue;
+    const pin=spot(i,"pin"), label=document.createElement("span");
+    label.textContent=i+1;
+    pin.append(label);
+    pin.title=(i+1)+"　"+plate.title;
+    pin.setAttribute("aria-label",pin.title);
+    const x=plate.point[0]-extent.left, y=extent.top-plate.point[1];
+    const group=svg("g",{});
+    const line=svg("line",{x1:x,y1:y,stroke:"#fffaf1","stroke-width":1.4,"vector-effect":"non-scaling-stroke"});
+    const shadow=svg("line",{x1:x,y1:y,stroke:"#35281c","stroke-width":3,"vector-effect":"non-scaling-stroke"});
+    const dot=svg("circle",{cx:x,cy:y,r:1.15,fill:"#fffaf1",stroke:"#473b2c","stroke-width":.5});
+    group.append(shadow,line,dot);
+    paths.append(group);
+    container.append(pin);
+    pins.push({pin,x,y,offset:plate.offset||[0,0],group,line,shadow,dot});
+  }
+  function position() {
+    const width=container.clientWidth;
+    if(!width) return;
+    const factor=Math.min(1.3,Math.max(0,(630-width)/335));
+    for(const {pin,x,y,offset,group,line,shadow,dot} of pins) {
+      const X=x+offset[0]*factor, Y=y-offset[1]*factor;
+      pin.style.left=(100*X/W)+"%";
+      pin.style.top=(100*Y/H)+"%";
+      group.style.display=Math.hypot(X-x,Y-y)*width/W>14 ? "" : "none";
+      for(const s of [line,shadow]) { s.setAttribute("x2",X); s.setAttribute("y2",Y); }
+    }
+  }
+  new ResizeObserver(position).observe(container);
+  position();
+}
+makeMap($("small"));
+makeMap($("large"));
+$("before").addEventListener("click",()=>select(mapIndex,false,true));
+$("after").addEventListener("click",()=>select(mapIndex));
+$("expand").addEventListener("click",()=>select(mapIndex,true));
+$("prev").addEventListener("click",()=>select(current-1));
+$("next").addEventListener("click",()=>select(current+1));
+document.addEventListener("keydown",event=>{
+  if (event.altKey||event.ctrlKey||event.metaKey||event.isComposing) return;
+  if (event.key==="ArrowRight") select(current+1,true);
+  else if (event.key==="ArrowLeft") select(current-1,true);
+  else if (/^[0-9]$/.test(event.key)) select(event.key==="0" ? mapIndex : Number(event.key)-1,true);
+  else return;
+  event.preventDefault();
+  if (event.target.classList.contains("spot")) $("index").children[current].focus({preventScroll:true});
+});
+let start;
+main.addEventListener("pointerdown",event=>{
+  start=event.pointerType==="touch"&&event.isPrimary&&!event.target.closest("button") ? [event.clientX,event.clientY] : null;
+});
+main.addEventListener("pointercancel",()=>{start=null;});
+main.addEventListener("pointerup",event=>{
+  if(!start) return;
+  const dx=event.clientX-start[0], dy=event.clientY-start[1];
+  start=null;
+  if(Math.abs(dx)>Math.max(46,Math.abs(dy)*1.7)) select(current+(dx<0?1:-1));
+});
+const fromHash=()=>select(Math.max(0,plates.findIndex(p=>location.hash==="#M"+p.frame)));
+window.addEventListener("hashchange",fromHash);
+fromHash();
+</script>
+</body>
+</html>
