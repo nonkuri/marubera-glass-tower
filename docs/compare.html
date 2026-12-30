@@ -122,7 +122,7 @@ aside{gap:16px}nav button{padding:9px 7px}aside p{min-height:0;font-size:14px;li
   </aside>
  </article>
 <section id="scale" aria-labelledby="cap">
-  <div><h2 id="cap">小路に掛かる看板</h2><p>砂時計亭の前で小路を横に切り、身長1.70 mの人を置いた図です。木札の幅と高さには縁取りを含みます。第4版では札の下端を約23 cm上げました。看板を比べる二枚は、どちらも第7版の小路で撮影しています。</p>
+  <div><h2 id="cap">小路に掛かる看板</h2><p>砂時計亭の前で小路を横に切り、身長1.70 mの人を置いた図です。木札の幅と高さには縁取りを含みます。第4版では札の下端を約23 cm上げました。看板を比べる二枚は、どちらも第8版の小路で撮影しています。</p>
   <p>実物にも、ヴェローナの食事処の鉄看板（71 × 37 cm）や、英国の宿の木彫りの白鳥（高さ101.3 cm）があります。</p>
   <p>砂時計亭の寸法は、この小路の幅と玄関の灯具に合わせて決めています。</p>
   <div class="detailNav"><a href="./details/hourglass.svg" target="_blank" rel="noopener">看板の寸法図を開く</a><a href="./#D24">小路から橋を見通す</a><a href="./inn.html">宿の中を巡る</a></div></div>
@@ -250,8 +250,8 @@ function pick(i){
  modes[0].textContent=before;displayPair();
  el('title').textContent=title;el('note').textContent=note;
  Array.from(el('plates').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
- const old=n==='19'?'./details/before.avif?v=7':'./details/v3_M'+n+'.avif';
-  const rev=n==='19'?'./gallery/M19.avif?v=7':(['03','22','39'].includes(n)?'./details/v4_M':'./gallery/M')+n+'.avif';
+ const old=n==='19'?'./details/before.avif?v=8':'./details/v3_M'+n+'.avif';
+  const rev=n==='19'?'./gallery/M19.avif?v=8':(['03','22','39'].includes(n)?'./details/v4_M':'./gallery/M')+n+'.avif';
  el('oldlink').href=old;el('revlink').href=rev;
  const load=path=>new Promise((ok,fail)=>{const a=new Image();a.onload=()=>ok(a);a.onerror=fail;a.src=path;});
  Promise.all([load(old),load(rev)]).then(pair=>{

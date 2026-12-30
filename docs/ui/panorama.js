@@ -114,7 +114,7 @@ const Panorama = (() => {
    const pic=new Image();handler=pic;pic.fetchPriority='high';pic.decoding='async';
    pic.onload=()=>{if(ticket!==loadTag)return;handler=0;try{assign(pic);reset();render();done();}catch(e){fail(e);}};
    pic.onerror=()=>{if(ticket!==loadTag)return;handler=0;fail();};
-   pic.src='./pano/'+id+'.avif?v=7';
+   pic.src='./pano/'+id+'.avif?v=8';
  }
  canvas.addEventListener('webglcontextlost',e=>{
     e.preventDefault();

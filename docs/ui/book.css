@@ -191,7 +191,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #ae652c;outline-offset:3p
 @media(max-width:585px){#chapters{gap:15px}#chapters button{gap:4px}}
 
 /* The nine portraits follow the three walks in the printed atlas. */
-#nearCompare[href="#people"]{display:flex}
+#nearCompare[href^="#people"]{display:flex}
 @media(min-width:856px){
   #chapters{gap:clamp(12px,calc(7.1vw - 81px),35px)}
 }
@@ -227,4 +227,63 @@ button:focus-visible,a:focus-visible{outline:2px solid #ae652c;outline-offset:3p
   .portraits .thumb span{font-size:clamp(.8rem,3.2vw,.92rem);line-height:1.42;letter-spacing:0;text-wrap:balance}
   .portraits [data-id="M81"] span{font-size:clamp(.75rem,2.96vw,.92rem);letter-spacing:-.05em}
   .portraits .thumb small{font-size:.75rem}
+}
+
+/* The same visitor in the street and in the three studio views. */
+#studies{display:flex;gap:0;border:1px solid #b3c0b7;border-radius:3px;overflow:hidden;margin-bottom:clamp(12px,2vh,22px)}
+#studies a{flex:1;min-height:38px;display:flex;align-items:center;justify-content:center;
+  font-size:.92rem;letter-spacing:.06em;font-weight:600;line-height:1.2}
+#studies a+a{border-left:1px solid #b3c0b7}
+#studies a:hover{background:var(--warm)}
+#studies a[aria-current]{background:var(--ink);color:var(--paper)}
+#studies a:focus-visible{outline-offset:-4px;outline-color:#d99655}
+@media(max-width:855px){
+ #studies a{min-height:43px}
+ #stage[data-study=full]:not(.expanded){aspect-ratio:auto;height:min(62svh,121vw)}
+ #stage[data-study=face]:not(.expanded){aspect-ratio:auto;height:min(62svh,93vw)}
+}
+@media(min-width:856px) and (max-height:790px){
+ .description:has(#studies:not([hidden])){padding-top:13px}
+ #studies{margin-bottom:11px}
+}
+
+/* Browse the eight close studies by object, or the nine people by face. */
+#nearCompare[href^="#P16"]{display:flex}
+#indexModes{display:flex;margin:0 22px 0 auto;border:1px solid #adbeb7;border-radius:3px;overflow:hidden}
+#indexModes a{display:flex;align-items:center;justify-content:center;min-height:38px;min-width:92px;
+  font-size:.93rem;font-weight:600;letter-spacing:.06em;line-height:1.25}
+#indexModes a:hover{background:var(--warm)}
+#indexModes a[aria-current]{color:var(--paper);background:var(--ink)}
+#indexModes a:focus-visible{outline-offset:-4px;outline-color:#d99655}
+#sheet.goodsOnly .portraits{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 18px}
+#sheet.goodsOnly .thumb{display:block;padding-bottom:11px}
+#sheet.goodsOnly .thumb img{aspect-ratio:3/2}
+#sheet.goodsOnly .thumb span{display:block;padding-top:9px;font-size:1.08rem;line-height:1.45}
+#sheet.goodsOnly .thumb small{line-height:1.4}
+#strip:is([data-study="full"],[data-study="face"]) img{object-fit:contain;background:var(--paper)}
+@media(min-width:1251px){
+ #strip:not([data-study="street"]):has([data-id="M89"]) .thumb{flex-basis:calc((100% - 91px) / 8)}
+}
+@media(max-width:790px){
+ #sheet.goodsOnly .portraits{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+}
+@media(max-width:585px){
+ #sheet.peopleOnly .dialogHead{flex-wrap:wrap;gap:10px;padding-bottom:10px}
+ #indexModes{order:3;flex:1 0 100%;margin:0}
+ #indexModes a{flex:1;min-width:0;min-height:40px}
+ #sheet.peopleOnly .portraits{margin-top:14px}
+ #sheet.goodsOnly .portraits{gap:11px 10px}
+ #sheet.goodsOnly .thumb span{padding-top:5px;font-size:clamp(.8rem,3.6vw,1rem)}
+ #sheet.goodsOnly .thumb small{font-size:.75rem;padding:0}
+ #sheet.goodsOnly .thumb{padding-bottom:7px}
+}
+@media(min-height:730px) and (max-width:480px) and (orientation:portrait){
+ #sheet.goodsOnly{padding-bottom:12px}
+ #sheet.goodsOnly .dialogHead{gap:7px;padding-top:11px;padding-bottom:8px}
+ #sheet.goodsOnly .portraits{gap:7px 11px;margin-top:10px}
+ #sheet.goodsOnly .thumb{padding-bottom:4px}
+ #sheet.goodsOnly .thumb img{width:min(100%,calc(33svh - 126px));margin:auto}
+ #sheet.goodsOnly .thumb small{display:block;font-size:.75rem;line-height:1.35}
+ #sheet.goodsOnly .thumb span{padding-top:4px}
+ #sheet.goodsOnly .thumb{text-align:center}
 }

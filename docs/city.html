@@ -85,7 +85,7 @@ function pick(i){
  el('num').textContent='0'+(i+1)+'   /   04     ·     M'+n;
  el('title').textContent=title;el('note').textContent=note;
  Array.from(el('plates').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
- const old='./lagoon/v1_'+n+'.avif',rev='./gallery/M'+n+'.avif';
+ const old='./lagoon/v1_'+n+'.avif',rev=n==='23'?'./details/v4_M23.avif':'./gallery/M'+n+'.avif';
  el('oldlink').href=old;el('revlink').href=rev;
  const load=path=>new Promise((ok,fail)=>{const a=new Image();a.onload=()=>ok(a);a.onerror=fail;a.src=path;});
  Promise.all([load(old),load(rev)]).then(pair=>{

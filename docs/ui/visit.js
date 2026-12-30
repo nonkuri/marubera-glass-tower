@@ -9,12 +9,12 @@
  const elevation=n=>(n<0?'−':n>0?'+':'')+Math.abs(n).toFixed(3)+' m';
  const portrait=id=>/^M8[1-9]$/.test(id);
  const gardenView=id=>id[0]==='M'&&+id.slice(1)>=55&&+id.slice(1)<=70;
- const file=id=>(id[0]==='A'?'./floors/'+id+'.avif':id[0]==='P'?'./pano/'+id+'.avif':id[0]==='H'?'./plans/'+id+'.avif':'./gallery/'+id+'.avif')+'?v=7';
+ const file=id=>(id[0]==='A'?'./floors/'+id+'.avif':id[0]==='P'?'./pano/'+id+'.avif':id[0]==='H'?'./plans/'+id+'.avif':'./gallery/'+id+'.avif')+'?v=8';
  const type=id=>id[0]==='P'?'pano':id[0]==='H'?'plan':id==='A10'||(id[0]==='M'&&+id.slice(1)>=50&&+id.slice(1)<=54)?'cut':'still';
  const kind=id=>id[0]==='D'?'05':({pano:'03',plan:'04',cut:'02',still:'01'})[type(id)];
  const tag=id=>portrait(id)?'人物':id==='M70'?'平面':id[0]==='D'?'細部':id[0]==='A'?'分解':({pano:'360°',plan:'平面',cut:'断面',still:'眺め'})[type(id)];
  const make=(node,props)=>Object.assign(document.createElement(node),props);
- let chapter=-1,current='',mode='still',index=0,zoom=1,tx=0,ty=0;
+ let study='street',chapter=-1,current='',mode='still',index=0,zoom=1,tx=0,ty=0;
  let pnt=null,panActive=false,timer=0,gridReady=false,serial=0;
  const assigned=new Map(groups.map((g,i)=>[i,g[1][0]]));
  const maps={
@@ -98,7 +98,7 @@
  function card(id,lazy=false){
    const item=make('a',{href:'#'+id,className:'thumb',title:CARDS[id][0]});
    const im=make('img',{alt:'',decoding:'async',draggable:false,loading:lazy?'lazy':'eager'});
-   im.onerror=()=>{im.onerror=null;im.src=file(id);};im.src='./thumb/'+id+(lazy&&portrait(id)?'-face':'')+'.webp?v=7';
+   im.onerror=()=>{im.onerror=null;im.src=file(id);};im.src='./thumb/'+id+(lazy&&portrait(id)?'-face':'')+'.webp?v=8';
    item.append(im,make('span',{textContent:CARDS[id][0]}));item.dataset.aspect=type(id);item.dataset.id=id;
    if(lazy&&portrait(id))item.append(make('small',{textContent:CARDS[id][3]}));
    item.addEventListener('click',()=>{if($('sheet').open)$('sheet').close();});
@@ -112,7 +112,22 @@
       $('chapters').appendChild(b);
     });
  }
- function openIndex(peopleOnly=false){
+ const goodsNames={
+   M81:'金獅子と剣帯', M82:'八弁の花の硬貨', M83:'柳の買物籠', M84:'杖と旅鞄',
+   M85:'封蝋の荷札と包み', M86:'葉つきのリンゴ', M87:'夕市の肩鞄', M88:'舟の櫂と腰帯'
+ };
+ function activeGroup(){
+   const ids=groups[chapter][1];
+   return study==='street'?ids:ids.filter(streetPortrait);
+ }
+ function openIndex(peopleOnly=false,goods=false){
+   const modes=$('indexModes');
+   modes.hidden=!peopleOnly;
+   for(const [i,link] of Array.from(modes.children).entries()){
+     if(i===Number(goods))link.setAttribute('aria-current','page');
+     else link.removeAttribute('aria-current');
+   }
+   $('sheet').classList.toggle('goodsOnly',goods);
    $('sheet').classList.toggle('peopleOnly',peopleOnly);
    $('sheetTitle').textContent=peopleOnly?'マルベラの人々':'視点の一覧';
    if(!gridReady){
@@ -123,7 +138,21 @@
      });gridReady=true;
    }
    $('index').querySelectorAll('.thumb').forEach(a=>a.setAttribute('aria-current',a.dataset.id===current?'true':'false'));
-   $('sheet').showModal();
+   const grid=$('index').querySelector('.portraits');
+   if(grid.dataset.view!==(goods?'goods':'face')){
+     grid.dataset.view=goods?'goods':'face';
+     for(const cell of grid.children){
+       const id=cell.dataset.id;
+       if(!streetPortrait(id)){cell.hidden=goods;continue;}
+       const [name,,,place]=CARDS[id];
+       cell.href='#'+id+(goods?'/goods':'');
+       cell.title=goods?name+'　'+goodsNames[id]:name;
+       cell.querySelector('span').textContent=goods?goodsNames[id]:name;
+       cell.querySelector('small').textContent=goods?name:place;
+       cell.querySelector('img').src='./thumb/'+id+'-'+grid.dataset.view+'.webp?v=8';
+     }
+   }
+   if(!$('sheet').open)$('sheet').showModal();
    const selected=$('index').querySelector('[aria-current=true]');
    if(peopleOnly)$('sheet').scrollTop=0;
    else if(selected)selected.scrollIntoView({block:'center'});
@@ -134,8 +163,10 @@
     else show(id);
  }
  function advance(direction){
-    const ids=groups[chapter][1];
-    go(ids[(index+direction+ids.length)%ids.length]);
+    const ids=activeGroup();
+    const target=ids[(ids.indexOf(current)+direction+ids.length)%ids.length];
+    if(study!=='street'&&streetPortrait(target))location.hash=studyRoute(target,study);
+    else go(target);
  }
  function center(el,container){
     const left=el.getBoundingClientRect().left-container.getBoundingClientRect().left;
@@ -189,7 +220,7 @@
  }
  function translate(){
     const w=stage.clientWidth,h=stage.clientHeight;
-    const base=mode==='plan'?1:mode==='cut'?2/3:mode==='pano'?2:1.5;
+    const base=study==='full'?2/3:study==='face'?1:mode==='plan'?1:mode==='cut'?2/3:mode==='pano'?2:1.5;
     const imageH=Math.min(h,w/base),imageW=base*imageH;
     const limX=Math.max(0,(imageW*zoom-w)*.5),limY=Math.max(0,(imageH*zoom-h)*.5);
     tx=Math.min(limX,Math.max(-limX,tx));ty=Math.min(limY,Math.max(-limY,ty));
@@ -221,12 +252,62 @@
     $('expand').setAttribute('aria-label',$('expand').title);
     stage.focus({preventScroll:true});layout();
  }
+ const studioNotes={
+  "M81": [
+    "左手に斧槍を立て、右手は剣帯に掛ける。青い上衣は腰の少し下まで。長靴の革帯を上下二か所で締めている。",
+    "兜の縁に打った小さな鋲と、肩当ての金の縁取り。のど元で留めた濃紺の肩布には、細かな縫い目が走る。",
+    "胸の盾に縁取りを施し、その内側に金獅子を刺繍してある。左手に握る斧槍の柄には革を巻き、腰の剣は革帯から吊るした。"
+  ],
+  "M82": [
+    "腰の革の巾着から硬貨を一枚。左の袖をたくし上げ、店先に手を伸ばす。前掛けの下から茜色の裾がのぞく。",
+    "生成りの頭巾をうなじで結び、耳の脇にひと房の髪を残した。額と袖の縁に、同じ菱形の飾り帯を使っている。",
+    "硬貨の中央に八弁の花が浮かび上がる。花を囲む二重の輪の間に、小さな粒が一周している。"
+  ],
+  "M83": [
+    "前掛けの裾が踏み出した足に沿って持ち上がる。片手に下げた籠からは、割れ目のついたパンが三本と葉物がのぞく。",
+    "片側に傾けた帽子の縁に、金色の留め具が光る。髪は後ろでひとつに編み、赤い身頃の胸元を紐で編み上げた。",
+    "柳の枝を交互にくぐらせた買物籠。手が当たるところに革を巻き、籠の縁に赤い二本縞の布を掛けた。"
+  ],
+  "M84": [
+    "右手で杖をつき、右の腰に革鞄を提げる。重みで斜めに張った肩紐を左手で押さえ、片足を前に出した。",
+    "つばの広い帽子に白い羽根を挿した旅人。緑の肩布には薄い織り柄が入り、銀色の留め具から小さな縫い目が続く。",
+    "旅鞄の蓋を二本の革紐と真鍮の尾錠で留める。横に折り込んだ革のまちが、荷の量に応じて広がる。"
+  ],
+  "M85": [
+    "包みの両端を抱え、下の角に指を回す。紙の折り返しを横切る麻紐に、封蝋のついた荷札が結んである。",
+    "青い帽子の縁に金糸の菱模様。頬と顎には短いひげが残り、赤茶の襟元には細い青の飾り帯がのぞく。",
+    "反物を包んだ紙の端を三角に折り込み、麻紐を縦に二本、横に一本。小さな荷札には八弁の花の印が押してある。"
+  ],
+  "M86": [
+    "片足に重心を移し、腰に手を当ててリンゴを眺める。右の腰に結んだ小さな巾着は、口を二本の紐で絞ってある。",
+    "見つめる先には、葉のついた赤いリンゴ。赤褐色の帽子のつばが、目元に影を落とす。",
+    "熟したリンゴを指先でそっと支える。つやのある赤い皮に、軸から伸びた一枚の葉が影を落とす。"
+  ],
+  "M87": [
+    "革の肩紐が胸を斜めに横切り、腰の鞄につながる。足元まで広がる葡萄色のスカートには、裾に二本の金糸が巡る。",
+    "つばに指を掛けて空を仰ぐ。麦わらを重ねた細い段と、青緑の袖口に沿って縫い込んだ菱模様が見える。",
+    "腰に沿う小ぶりの革鞄。被せの端を明るい糸で縫い、左右に小さな真鍮の飾りを打ってある。"
+  ],
+  "M88": [
+    "膝を少し曲げ、足を開いて長い櫂を引く。袖を肘までまくり、腰に巻いた赤い帯の端は脇で短く結んだ。",
+    "赤い帯の麦わら帽子が目元に影を落とす。紺の縞が入った生成りの上衣には、小さな茶色のボタンが並ぶ。",
+    "長い櫂を斜めに構え、右手を高く、左手を腰の高さに置く。手を掛ける二か所には革を巻き、端を細い輪で押さえた。"
+  ]
+};
+ const streetPortrait=id=>/^M8[1-8]$/.test(id);
+ const studyRoute=(id,view)=>id+(view==='street'?'':'/'+view);
  function show(id){
-    if(id==='people'){
-       if(!current)show('M89');
-       openIndex(true);
+    const deck=id==='P16/deck';
+    if(deck)id='P16';
+    if(id==='people'||id==='people/goods'){
+       const goods=id==='people/goods';
+       if(!current)show(goods?'M85/goods':'M89');
+       openIndex(true,goods);
        return;
     }
+    const match=/^(M8[1-8])\/(full|face|goods)$/.exec(id);
+    study=match?match[2]:'street';
+    if(match)id=match[1];
     if($('sheet').open)$('sheet').close();
     if(!Object.prototype.hasOwnProperty.call(CARDS,id))id='M35';
     const next=groups.findIndex(g=>g[1].includes(id));
@@ -236,14 +317,46 @@
     if(id==='M32'&&current!==id)plotting=true;
     current=id;mode=type(id);index=groups[chapter][1].indexOf(id);assigned.set(chapter,id);
     const [head,desc,links]=CARDS[id],num=Number(id.slice(1));
-    const list=groups[chapter][1];
-    $('chname').textContent=groups[chapter][0];$('count').textContent=pad(index+1);$('total').textContent=pad(list.length);
+    const list=activeGroup();
+    $('chname').textContent=groups[chapter][0];$('count').textContent=pad(list.indexOf(id)+1);$('total').textContent=pad(list.length);
     $('title').textContent=head;$('desc').textContent=desc;
     document.title=head+'　｜　硝子塔とマルベラ';
     stage.setAttribute('aria-label',head+'の表示と操作');
-    $('original').href=file(id);
+    const studyGroup=$('studies');
+    studyGroup.hidden=!streetPortrait(id);
+    if(!studyGroup.hidden)for(const tab of studyGroup.children){
+      const view=tab.dataset.study;
+      tab.href='#'+studyRoute(id,view);
+      if(view===study)tab.setAttribute('aria-current','true');else tab.removeAttribute('aria-current');
+    }
+    stage.dataset.study=deck?'deck':study;
+    const detail=study!=='street';
+    const picture=detail?'./details/'+id+'-'+study+'.avif?v=8':file(id);
+    const label=deck?'銀貨橋をゆく客舟':detail?head+'の'+({full:'全身',face:'肖像',goods:'持ち物'}[study]):head;
+    if(detail){
+      $('desc').textContent=studioNotes[id][{full:0,face:1,goods:2}[study]];
+      document.title=label+'　｜　硝子塔とマルベラ';
+    }
+    $('strip').dataset.study=study;
+    if(portrait(id))for(const card of $('strip').children){
+      const key=card.dataset.id;
+      if(!streetPortrait(key)){card.hidden=detail;continue;}
+      card.href='#'+studyRoute(key,study);
+      const target='./thumb/'+key+(detail?'-'+study:'')+'.webp?v=8';
+      const im=card.querySelector('img');
+      if(im.getAttribute('src')!==target)im.src=target;
+      card.querySelector('span').textContent=study==='goods'?goodsNames[key]:CARDS[key][0];
+      card.title=study==='goods'?goodsNames[key]+'　'+CARDS[key][0]:CARDS[key][0];
+    }
+    stage.setAttribute('aria-label',label+'の表示と操作');
+    $('original').href=picture;
     const cmp=['M19','M03','M05','M08','M10','M22','M39','M09'];
     const comp=$('detailCompare'),near=$('nearCompare');
+    if(deck){
+       $('title').textContent=label;
+       $('desc').textContent='細長い床板の間に、真鍮の引き手が二つ付いた点検蓋がある。赤い腰掛けの向こうには、舟を岸につなぐ綱を巻いてある。';
+       document.title=label+'　｜　硝子塔とマルベラ';
+    }
     const atInn=groups[chapter][0]==='砂時計亭'||id==='P03'||id==='M89';
     const atBridge=['M03','M12','M22','M36'].includes(id);
     comp.href='./compare.html#'+(cmp.includes(id)?id:atInn?'M19':'M08');
@@ -255,10 +368,18 @@
     near.href=atBridge?'./bridge.html#'+id:comp.getAttribute('href');
     near.classList.toggle('bridge',atBridge);
     near.textContent=atBridge?'石組を比較':comp.textContent;
+    if(id==='P16'){
+       near.hidden=false;near.href=deck?'#P16':'#P16/deck';
+       near.textContent=deck?'銀貨橋を見る':'客舟の中を見る';
+    }
     if(portrait(id)){
-       near.hidden=false;near.href='#people';near.textContent='人物索引';
+       near.hidden=false;near.href=study==='goods'?'#people/goods':'#people';near.textContent=study==='goods'?'持ち物一覧':'人物索引';
     }
     $('extra').textContent=id[0]==='A'?'分解模型　フレーム '+pad(num):(mode==='plan'?'床高 '+elevation(HEIGHTS[num-1])+'　上が北\n':'')+'シーン '+kind(id)+'　フレーム '+pad(num);
+    if(detail){
+      const frame=num-80+({full:0,face:10,goods:20}[study]);
+      $('extra').textContent='人物原図　フレーム '+pad(frame);
+    }
     $('connect').textContent=portrait(id)?'ゆかりの場所と人々':mode==='plan'?'この階の立体と周辺':mode==='pano'?'次の視点へ':'関連する眺め';
     $('links').replaceChildren(...links.map(key=>{
       const item=make('a',{href:'#'+key}),row=make('span',{});
@@ -276,7 +397,7 @@
     restore();
     const plain=(failed=false)=>{
       if(ticket!==serial)return;
-      const src=file(id);photo.hidden=false;photo.alt=head;
+      const src=picture;photo.hidden=false;photo.alt=label;
       photo.onload=()=>{finish();if(failed)setNote('360°の景色を展開した画像を表示しています。');};
       photo.onerror=()=>{finish();setNote('画像を開けませんでした。再読み込みしてください。');};
       photo.src=src;
@@ -284,7 +405,7 @@
     };
     if(panActive){
       photo.hidden=true;
-      Panorama.load(id,targets[id],()=>{finish();setNote((matchMedia('(pointer: coarse)').matches||stage.clientWidth<535)?'指で見回す　／　＋で拡大':'ドラッグで見回す　／　ホイールで拡大',3000);},
+      Panorama.load(id,deck?(stage.clientWidth<stage.clientHeight?[-132,-51,82]:[-132,-35,84]):targets[id],()=>{finish();setNote((matchMedia('(pointer: coarse)').matches||stage.clientWidth<535)?'指で見回す　／　＋で拡大':'ドラッグで見回す　／　ホイールで拡大',3000);},
          ()=>{if(ticket!==serial)return;panActive=false;Panorama.hide();plain(true);});
     }else plain();
     if(!stage.classList.contains('expanded')&&stage.getBoundingClientRect().top<-35)stage.scrollIntoView({block:'start'});
@@ -298,7 +419,7 @@
  });
  $('allBtn').onclick=()=>openIndex();
  $('sheet').addEventListener('close',()=>{
-   if(location.hash==='#people')history.replaceState(null,'','#'+current);
+   if(location.hash==='#people'||location.hash==='#people/goods')history.replaceState(null,'','#'+(stage.dataset.study==='deck'?'P16/deck':studyRoute(current,study)));
  });
  $('helpBtn').onclick=()=>$('help').showModal();
  $('in').onclick=()=>magnify(1.43);$('out').onclick=()=>magnify(1/1.43);

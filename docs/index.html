@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>硝子塔とマルベラ　建築図版集</title>
-<link rel="stylesheet" href="./ui/book.css?v=7">
+<link rel="stylesheet" href="./ui/book.css?v=8">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -64,6 +64,9 @@
 <div class="moves"><button class="round" data-go="-1" aria-label="前の視点"><svg class="rev"><use href="#arrow"/></svg></button><button class="round" data-go="1" aria-label="次の視点"><svg><use href="#arrow"/></svg></button></div>
 </div>
 <div class="description">
+<div id="studies" role="group" aria-label="人物の見方" hidden>
+<a data-study="street">街の中</a><a data-study="goods">持ち物</a><a data-study="full">全身</a><a data-study="face">肖像</a>
+</div>
 <h2 id="title">大運河と硝子塔</h2>
 <p id="desc"></p>
 <div class="subhead"><span id="extra"></span><a id="nearCompare" hidden></a><a id="original" href="./gallery/M35.avif" target="_blank" rel="noopener">原寸画像<svg><use href="#external"/></svg></a></div>
@@ -76,14 +79,17 @@
 </div>
 <div class="stripShell"><div id="strip" aria-label="選択中の章の画像"></div></div>
 </main>
-<footer><span>自由都市マルベラ　<span class="slender">｜</span>　建築資料　第7版</span><span>Blender 5.3　/　Cycles　<span class="slender">·</span>　70 景　<span class="slender">·</span>　9 人　<span class="slender">·</span>　10 平面　<span class="slender">·</span>　17 全天球　<span class="slender">·</span>　10 分解図　<span class="slender">·</span>　24 細部</span></footer>
+<footer><span>自由都市マルベラ　<span class="slender">｜</span>　建築資料　第8版</span><span>Blender 5.3　/　Cycles　<span class="slender">·</span>　70 景　<span class="slender">·</span>　9 人　<span class="slender">·</span>　10 平面　<span class="slender">·</span>　17 全天球　<span class="slender">·</span>　10 分解図　<span class="slender">·</span>　24 細部</span></footer>
 </div>
-<dialog id="sheet" aria-labelledby="sheetTitle"><div class="dialogHead"><h2 id="sheetTitle">視点の一覧</h2><button class="close" aria-label="閉じる"><svg><use href="#exit"/></svg></button></div><div id="index"></div></dialog>
+<dialog id="sheet" aria-labelledby="sheetTitle"><div class="dialogHead"><h2 id="sheetTitle">視点の一覧</h2>
+<div id="indexModes" role="group" aria-label="マルベラの人々の索引" hidden>
+<a href="#people">人物</a><a href="#people/goods">持ち物</a>
+</div><button class="close" aria-label="閉じる"><svg><use href="#exit"/></svg></button></div><div id="index"></div></dialog>
 <dialog id="help" aria-labelledby="helpTitle">
 <div class="dialogHead"><h2 id="helpTitle">硝子塔を巡る</h2><button class="close" aria-label="閉じる"><svg><use href="#exit"/></svg></button></div>
 <div class="manual">
 <h3>大運河と旧市街</h3><p>塔の南を大きく回る大運河から始まります。<a href="./walk.html">散策図</a>の番号で、地図と実際の眺めを見比べられます。「潟の全図を開く」では丘の館や旧税関まで見渡せます。<a href="./city.html">初版と第4版を見比べる</a>では、真上や南東の空から同じ範囲を見比べられます。</p>
-<h3>マルベラの人々</h3><p><a href="#people">人物索引</a>から、街で出会う九人の近景を開けます。<a href="#M89">砂時計亭の女将</a>の背後にある鍵を、<a href="#D20">帳場の図</a>で数えてみてください。橋詰の屋台から東の市場、銀貨橋を経て、硝子塔の正門までを巡ります。</p>
+<h3>マルベラの人々</h3><p><a href="#people">人物索引</a>から、街で出会う九人の近景を開けます。<a href="#people/goods">持ち物一覧</a>では、籠や鞄などを手がかりに八人を探せます。屋外の八人は「街の中」「持ち物」「全身」「肖像」を切り替えられます。左右の矢印で同じ種類の図を順に見られます。<a href="#M89">砂時計亭の女将</a>の背後にある鍵を、<a href="#D20">帳場の図</a>で数えてみてください。橋詰の屋台から東の市場、銀貨橋を経て、硝子塔の正門までを巡ります。</p>
 <h3>丘の館と薔薇園</h3><p><a href="#M56" class="here">水辺の馬車道</a>から葡萄畑の脇を上ると、ハーゼンクロウ邸の正門に着きます。<a href="./garden.html">薔薇の庭を歩く</a>では、庭園案内図から茶会の芝生や木陰の長椅子へ移れます。<a href="./garden.html#M70">庭園平面</a>の左下で第5版と第6版を切り替えられます。</p>
 <h3>眺めを選ぶ</h3><p>上の見出しか「一覧」から選びます。前後の画像へは左右キーでも移動できます。画像の操作ボタンで拡大、縮小、表示のリセット、全画面表示ができます。全画面から戻るには Esc キーを押します。</p>
 <h3>部屋の中で見回す</h3><p>「360°」で画像をドラッグすると、正面から背後、天井や足元まで見渡せます。拡大は＋ボタンかホイールを使います。矢印キーは視線の移動、Shift と左右キーは前後の視点です。</p>
@@ -95,5 +101,5 @@
 <p class="minor">造形と寸法は小説と美術案をもとにした設計案です。「原寸画像」で各図の配信用画像を別タブに開きます。</p>
 </div></dialog>
 <noscript><p>画像の切り替えには JavaScript を有効にしてください。</p></noscript>
-<script src="./ui/cards.js?v=7"></script><script src="./ui/panorama.js?v=7"></script><script src="./ui/visit.js?v=7"></script>
+<script src="./ui/cards.js?v=8"></script><script src="./ui/panorama.js?v=8"></script><script src="./ui/visit.js?v=8"></script>
 </body></html>
