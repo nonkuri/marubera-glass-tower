@@ -2055,7 +2055,7 @@ function selectSpot(idx){
  el('code').textContent=view;el('goto').href=el('still').href=link(view);el('visit').href=link(pano);
  el('alt').textContent=alt+'';el('alt').href=link(alternate);
  el('walk').textContent=cap;el('walk').style.setProperty('--line',paths.length===1?legs[paths[0]]:'#93602c');
- el('view').alt=title;el('view').src='./gallery/'+view+'.avif?v=8';
+ el('view').alt=title;el('view').src='./gallery/'+view+'.avif'+(view==='M40'?'?v=8':'?v=8&asset=c55c7ef1');
 }
 for(const [index,[label,,,,,,,,x,y]] of stops.entries()){
  const pin=document.createElement('button');pin.className='pin';

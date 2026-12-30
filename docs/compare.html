@@ -250,8 +250,8 @@ function pick(i){
  modes[0].textContent=before;displayPair();
  el('title').textContent=title;el('note').textContent=note;
  Array.from(el('plates').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
- const old=n==='19'?'./details/before.avif?v=8':'./details/v3_M'+n+'.avif';
-  const rev=n==='19'?'./gallery/M19.avif?v=8':(['03','22','39'].includes(n)?'./details/v4_M':'./gallery/M')+n+'.avif';
+ const old=n==='19'?'./details/before.avif?v=8&asset=c55c7ef1':'./details/v3_M'+n+'.avif';
+  const rev=n==='19'?'./gallery/M19.avif?v=8&asset=c55c7ef1':(['03','22','39'].includes(n)?'./details/v4_M':'./gallery/M')+n+'.avif';
  el('oldlink').href=old;el('revlink').href=rev;
  const load=path=>new Promise((ok,fail)=>{const a=new Image();a.onload=()=>ok(a);a.onerror=fail;a.src=path;});
  Promise.all([load(old),load(rev)]).then(pair=>{
