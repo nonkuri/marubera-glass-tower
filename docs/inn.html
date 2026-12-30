@@ -108,8 +108,8 @@ footer p{color:#586e66;font-size:13px}
 </header>
 <article>
 <figure>
-<a class="still" target="_blank" rel="noopener" id="full" href="./gallery/M19.avif">
-<img id="photo" alt="砂時計亭の玄関" src="./gallery/M19.avif" fetchpriority="high">
+<a class="still" target="_blank" rel="noopener" id="full" href="./gallery/M19.avif?v=7">
+<img id="photo" alt="砂時計亭の玄関" src="./gallery/M19.avif?v=7" fetchpriority="high">
 <span class="tag" id="code">M19</span><span class="big">原寸で見る</span>
 </a>
 <figcaption aria-live="polite">
@@ -120,9 +120,9 @@ footer p{color:#586e66;font-size:13px}
 </figcaption>
 </figure>
 <aside>
-<div class="loom"><h3>撮影位置と向き</h3><a id="floor" href="./plans/inn.avif" target="_blank" rel="noopener">平面を拡大</a></div>
+<div class="loom"><h3>撮影位置と向き</h3><a id="floor" href="./plans/inn.avif?v=7" target="_blank" rel="noopener">平面を拡大</a></div>
 <div id="diagram">
-<img id="plate" src="./plans/inn.avif" alt="小路を下にした一階の水平断面。左に暖炉と食卓、正面に帳場、右に階段">
+<img id="plate" src="./plans/inn.avif?v=7" alt="小路を下にした一階の水平断面。左に暖炉と食卓、正面に帳場、右に階段">
 <svg id="notes" viewBox="0 0 628 502.4" aria-hidden="true">
 <g font-family="Yu Gothic UI,Meiryo,sans-serif" font-size="18" fill="#fff5dc">
 <g transform="translate(490 19)">
@@ -155,9 +155,9 @@ footer p{color:#586e66;font-size:13px}
     <h2>天井を外して見る一階</h2>
     <p>玄関から赤い敷物をたどると、正面に帳場があります。左奥に暖炉と食卓、右手に二階へ続く階段が見えます。</p>
     <p>窓際の卓と暖炉から奥の帳場まで、部屋のつながりを一望できます。上の平面図で番号を選ぶと、その場所から見た眺めに切り替わります。</p>
-    <div class="innTools"><a class="roomTour" href="./#P03">玄関を360°で見る</a><a href="./compare.html#M19">看板の寸法</a></div>
+    <div class="innTools"><a href="./#M89">帳場の女将</a><a class="roomTour" href="./#P03">玄関を360°で見る</a><a href="./compare.html#M19">看板の寸法</a></div>
   </div>
-  <a class="oblique" href="./details/cutaway.avif" target="_blank" rel="noopener"><img src="./details/cutaway.avif" alt="食堂と帳場の上から見下ろした砂時計亭の一階の模型" loading="lazy" width="2736" height="1824"><span>原寸</span></a>
+  <a class="oblique" href="./details/cutaway.avif?v=7" target="_blank" rel="noopener"><img src="./details/cutaway.avif?v=7" alt="食堂と帳場の上から見下ろした砂時計亭の一階の模型" loading="lazy" width="1800" height="1200"><span>原寸</span></a>
 </section>
 <footer>
 <p>『白帽子の魔女と硝子塔の双子たち』　自由都市マルベラ</p>
@@ -188,7 +188,7 @@ shots.forEach(([id,title,x,y,degrees,half,z,desc,short,ox,oy],i)=>{
    $('guides').append(line);$('points').append(point);
  }
  mini.title=title;number.textContent=padded(i);
- image.alt='';image.src='./thumb/'+id+'.webp';
+ image.alt='';image.src='./thumb/'+id+'.webp?v=7';
  mini.append(image,number,document.createTextNode(short));$('strip').append(mini);rail.push(mini);
 });
 function mark(){
@@ -204,7 +204,7 @@ function read(){
  const [id,title,x,y,degrees,half,z,desc]=shots[i];
  $('book').href='./#'+id;
  $('photo').alt=title;
- $('full').href='./gallery/'+id+'.avif';$('photo').src=$('full').href;
+ $('full').href='./gallery/'+id+'.avif?v=7';$('photo').src=$('full').href;
  $('code').textContent=id;$('title').textContent=title;$('n').textContent=padded(i);$('description').textContent=desc;
  $('frame').textContent='シーン '+(id[0]==='D'?'05':'01')+'　フレーム '+id.slice(1);$('height').textContent='石畳から '+z.toFixed(2)+' m';
  for(const nodes of [icons,rail])nodes.forEach((node,j)=>{if(j===i)node.setAttribute('aria-current','location');else node.removeAttribute('aria-current')});

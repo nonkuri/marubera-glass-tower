@@ -153,7 +153,7 @@ body.full .toolbar{border:0;padding-bottom:0}
 </figure>
 <div class="description" aria-live="polite">
 <h2><span id="kicker"></span><b id="name"></b></h2>
-<p id="explain"></p><a id="openImage" class="openbtn" href="./gallery/M22.avif" target="_blank" rel="noopener"><span>第4版の原寸画像</span><span class="out"></span></a>
+<p id="explain"></p><a id="openImage" class="openbtn" href="./details/v4_M22.avif" target="_blank" rel="noopener"><span>第4版の原寸画像</span><span class="out"></span></a>
 </div>
 <footer><div><a href="./#M22">正門と石橋の全景</a><a href="./#M12">水面から見た橋</a>
 <a href="./city.html">運河と街割りの比較<span class="out"></span></a><a href="./">街と塔の図版へ<span class="out"></span></a></div>
@@ -240,7 +240,7 @@ function choose(mode,index,remember=true){
   $('name').textContent=item[3]
   $('kicker').textContent=item[2]
   $('explain').textContent=item[4]
-  const source=(compare?'./gallery/':'./arches/')+key+'.avif'
+  const source=(compare?(key==='M12'?'./gallery/':'./details/v4_'):'./arches/')+key+'.avif'
   $('openImage').href=source
   $('openImage').querySelector('span').textContent=compare?'第4版の原寸画像':'原寸画像を開く'
   if(remember)history.replaceState(null,'','#'+key)

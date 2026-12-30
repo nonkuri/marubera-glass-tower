@@ -4,6 +4,12 @@
 
 **[図版集を開く](https://nonkuri.github.io/marubera-glass-tower/)**
 
+## 第7版　マルベラの人々
+
+- [人物索引](https://nonkuri.github.io/marubera-glass-tower/#people)から、砂時計亭と小路、東の市場、大運河と硝子塔で出会う九人の近景を開けます。
+- [砂時計亭の女将](https://nonkuri.github.io/marubera-glass-tower/#M89)から[宿の帳場](https://nonkuri.github.io/marubera-glass-tower/#D20)へ移ると、背後の鍵や石板まで見渡せます。
+- [夕市と船着場](https://nonkuri.github.io/marubera-glass-tower/#P15)と[銀貨橋](https://nonkuri.github.io/marubera-glass-tower/#P16)は360°で見回せます。
+
 ## 第6版　丘の館と薔薇園
 
 - [ハーゼンクロウ邸](https://nonkuri.github.io/marubera-glass-tower/#M55)から、丘を上る馬車道、葡萄畑と玄関の柱廊へ進めます。
@@ -17,7 +23,7 @@
 - [砂時計亭の間取り](https://nonkuri.github.io/marubera-glass-tower/inn.html)で、食堂や帳場を8つの視点からご覧いただけます。
 - [硝子の閲覧室](https://nonkuri.github.io/marubera-glass-tower/#P07)では、ドラッグや指の操作で周囲を見回せます。360°の景色は全部で17地点あります。
 
-本編70景、細部24点、平面図10点、全天球画像17点、分解模型10点を収録しています。図版の寸法は物語のために作成した模型のものです。
+本編70景、人物の近景9点、細部24点、平面図10点、全天球画像17点、分解模型10点を収録しています。図版の寸法は物語のために作成した模型のものです。
 
 ## 表示について
 

@@ -7,10 +7,12 @@
  const scene=$('scene'),stage=$('stage'),photo=$('photo'),levels=$('levels');
  const targets={P17:[0,-26,89],P16:[-1,8,83],P15:[0,2,89],P01:[0,29,91],P02:[-3,30,89],P03:[-3,9,88],P04:[0,3,78],P05:[3,11,78],P06:[0,6,86],P07:[-2,1,80],P08:[0,-18,79],P09:[-116,-5,76],P10:[0,0,78],P11:[10,-27,86],P12:[0,-3,78],P13:[0,-9,73],P14:[-7,25,79]};
  const elevation=n=>(n<0?'−':n>0?'+':'')+Math.abs(n).toFixed(3)+' m';
- const file=id=>id[0]==='A'?'./floors/'+id+'.avif':id[0]==='P'?'./pano/'+id+'.avif':id[0]==='H'?'./plans/'+id+'.avif':'./gallery/'+id+'.avif';
+ const portrait=id=>/^M8[1-9]$/.test(id);
+ const gardenView=id=>id[0]==='M'&&+id.slice(1)>=55&&+id.slice(1)<=70;
+ const file=id=>(id[0]==='A'?'./floors/'+id+'.avif':id[0]==='P'?'./pano/'+id+'.avif':id[0]==='H'?'./plans/'+id+'.avif':'./gallery/'+id+'.avif')+'?v=7';
  const type=id=>id[0]==='P'?'pano':id[0]==='H'?'plan':id==='A10'||(id[0]==='M'&&+id.slice(1)>=50&&+id.slice(1)<=54)?'cut':'still';
  const kind=id=>id[0]==='D'?'05':({pano:'03',plan:'04',cut:'02',still:'01'})[type(id)];
- const tag=id=>id==='M70'?'平面':id[0]==='D'?'細部':id[0]==='A'?'分解':({pano:'360°',plan:'平面',cut:'断面',still:'眺め'})[type(id)];
+ const tag=id=>portrait(id)?'人物':id==='M70'?'平面':id[0]==='D'?'細部':id[0]==='A'?'分解':({pano:'360°',plan:'平面',cut:'断面',still:'眺め'})[type(id)];
  const make=(node,props)=>Object.assign(document.createElement(node),props);
  let chapter=-1,current='',mode='still',index=0,zoom=1,tx=0,ty=0;
  let pnt=null,panActive=false,timer=0,gridReady=false,serial=0;
@@ -31,16 +33,16 @@
  let plotting=false,priorPano='';
  function mapLabels(){
     const place=pointMap.get(current);
-    const room=['M19','D14','D19','D20','D21','D22','D23','D24'].includes(current);
+    const room=['M89','M19','D14','D19','D20','D21','D22','D23','D24'].includes(current);
     const tower=({"M01":1,"M02":1,"M04":1,"M05":1,"M06":2,"M07":6,"M08":6,"M09":8,"M20":1,"M22":1,"M23":9,"M25":3,"M27":1,"M34":9,"M50":6,"M51":8,"M52":2,"M54":4,"D01":1,"D02":1,"D03":1,"D04":6,"D05":2,"D06":4,"D07":6,"D08":6,"D09":7,"D10":8,"D11":9,"D12":9,"A01":4,"A04":1,"A05":2,"A06":4,"A07":6,"A08":8,"A09":9,"A10":3})[current];
-    const garden=current[0]==='M' && Number(current.slice(1))>=55;
+    const garden=gardenView(current);
     locate.hidden=!place&&!room&&!tower&&!garden;
     if(garden){
        locate.href='./garden.html#'+(Number(current.slice(1))<61?'M70':current);
        locate.textContent=current==='M70'?'第5版と比較':'庭園案内図';
     }plot.hidden=!maps[current];
     if(tower){locate.href='./tower.html#f='+tower;locate.textContent='塔を回して見る';}
-    if(room){locate.href='./inn.html#'+current;locate.textContent='一階の間取り';}
+    if(room){locate.href='./inn.html#'+(current==='M89'?'D20':current);locate.textContent='一階の間取り';}
     if(place){
        locate.href='#'+place;
        locate.textContent=place==='M32'?'街区図':'この階の平面';
@@ -96,8 +98,9 @@
  function card(id,lazy=false){
    const item=make('a',{href:'#'+id,className:'thumb',title:CARDS[id][0]});
    const im=make('img',{alt:'',decoding:'async',draggable:false,loading:lazy?'lazy':'eager'});
-   im.onerror=()=>{im.onerror=null;im.src=file(id);};im.src='./thumb/'+id+'.webp';
+   im.onerror=()=>{im.onerror=null;im.src=file(id);};im.src='./thumb/'+id+(lazy&&portrait(id)?'-face':'')+'.webp?v=7';
    item.append(im,make('span',{textContent:CARDS[id][0]}));item.dataset.aspect=type(id);item.dataset.id=id;
+   if(lazy&&portrait(id))item.append(make('small',{textContent:CARDS[id][3]}));
    item.addEventListener('click',()=>{if($('sheet').open)$('sheet').close();});
    return item;
  }
@@ -109,10 +112,12 @@
       $('chapters').appendChild(b);
     });
  }
- function openIndex(){
+ function openIndex(peopleOnly=false){
+   $('sheet').classList.toggle('peopleOnly',peopleOnly);
+   $('sheetTitle').textContent=peopleOnly?'マルベラの人々':'視点の一覧';
    if(!gridReady){
      groups.forEach(([label,ids])=>{
-       const grid=make('div',{className:'grid'});
+       const grid=make('div',{className:portrait(ids[0])?'grid portraits':'grid'});
        $('index').append(make('h3',{textContent:label}),grid);
        ids.forEach(id=>grid.appendChild(card(id,true)));
      });gridReady=true;
@@ -120,7 +125,8 @@
    $('index').querySelectorAll('.thumb').forEach(a=>a.setAttribute('aria-current',a.dataset.id===current?'true':'false'));
    $('sheet').showModal();
    const selected=$('index').querySelector('[aria-current=true]');
-   if(selected)selected.scrollIntoView({block:'center'});
+   if(peopleOnly)$('sheet').scrollTop=0;
+   else if(selected)selected.scrollIntoView({block:'center'});
  }
  function go(id){
     if(!(id in CARDS))return;
@@ -216,6 +222,12 @@
     stage.focus({preventScroll:true});layout();
  }
  function show(id){
+    if(id==='people'){
+       if(!current)show('M89');
+       openIndex(true);
+       return;
+    }
+    if($('sheet').open)$('sheet').close();
     if(!Object.prototype.hasOwnProperty.call(CARDS,id))id='M35';
     const next=groups.findIndex(g=>g[1].includes(id));
     const ticket=++serial;
@@ -232,19 +244,22 @@
     $('original').href=file(id);
     const cmp=['M19','M03','M05','M08','M10','M22','M39','M09'];
     const comp=$('detailCompare'),near=$('nearCompare');
-    const atInn=groups[chapter][0]==='砂時計亭'||id==='P03';
+    const atInn=groups[chapter][0]==='砂時計亭'||id==='P03'||id==='M89';
     const atBridge=['M03','M12','M22','M36'].includes(id);
     comp.href='./compare.html#'+(cmp.includes(id)?id:atInn?'M19':'M08');
     comp.textContent=atInn?'看板を比較':'細部を比較';
-    if(id[0]==='M'&&num>=55){
+    if(gardenView(id)){
        comp.href='./garden.html#M70';comp.textContent='庭を比較';
     }
     near.hidden=!atBridge&&!atInn&&!cmp.includes(id);
     near.href=atBridge?'./bridge.html#'+id:comp.getAttribute('href');
     near.classList.toggle('bridge',atBridge);
     near.textContent=atBridge?'石組を比較':comp.textContent;
+    if(portrait(id)){
+       near.hidden=false;near.href='#people';near.textContent='人物索引';
+    }
     $('extra').textContent=id[0]==='A'?'分解模型　フレーム '+pad(num):(mode==='plan'?'床高 '+elevation(HEIGHTS[num-1])+'　上が北\n':'')+'シーン '+kind(id)+'　フレーム '+pad(num);
-    $('connect').textContent=mode==='plan'?'この階の立体と周辺':mode==='pano'?'次の視点へ':'関連する眺め';
+    $('connect').textContent=portrait(id)?'ゆかりの場所と人々':mode==='plan'?'この階の立体と周辺':mode==='pano'?'次の視点へ':'関連する眺め';
     $('links').replaceChildren(...links.map(key=>{
       const item=make('a',{href:'#'+key}),row=make('span',{});
       if(type(key)==='pano')row.innerHTML=symbols('globe');
@@ -281,7 +296,10 @@
    const b=d.getBoundingClientRect();
    if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close();
  });
- $('allBtn').onclick=openIndex;
+ $('allBtn').onclick=()=>openIndex();
+ $('sheet').addEventListener('close',()=>{
+   if(location.hash==='#people')history.replaceState(null,'','#'+current);
+ });
  $('helpBtn').onclick=()=>$('help').showModal();
  $('in').onclick=()=>magnify(1.43);$('out').onclick=()=>magnify(1/1.43);
  $('expand').onclick=expand;$('recenter').onclick=restore;
