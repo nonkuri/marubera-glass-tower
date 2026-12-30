@@ -3,7 +3,7 @@
 const Panorama = (() => {
  const canvas=document.getElementById('panoview'), fallback=document.getElementById('cpuview');
  let gl=null,texture,program,u,created=false,soft=false,softLut,source=null;
- let yaw=0,pitch=0,fov=70,home=[0,0,70],handler=0,loadTag=0,loadedId='',active=false,pending=false;
+ let yaw=0,pitch=0,fov=70,home=[0,0,70],handler=0,loadTag=0,active=false,pending=false;
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),r=Math.PI/180;
  function shader(type,text){
    const s=gl.createShader(type);gl.shaderSource(s,text);gl.compileShader(s);
@@ -105,16 +105,16 @@ const Panorama = (() => {
  }
  function zoom(k){set(yaw,pitch,fov/k);}
  function hide(){
-   active=false;loadTag++;loadedId='';source=null;softLut=null;
+   active=false;loadTag++;source=null;softLut=null;
    canvas.hidden=true;fallback.hidden=true;
    if(handler){handler.onload=handler.onerror=null;handler.removeAttribute("src");handler=0;}
  }
- function load(id,views,done,fail){
-   hide();active=true;loadedId=id;const ticket=loadTag;home=views;reset();
+ function load(url,views,done,fail){
+   hide();active=true;const ticket=loadTag;home=views;reset();
    const pic=new Image();handler=pic;pic.fetchPriority='high';pic.decoding='async';
    pic.onload=()=>{if(ticket!==loadTag)return;handler=0;try{assign(pic);reset();render();done();}catch(e){fail(e);}};
    pic.onerror=()=>{if(ticket!==loadTag)return;handler=0;fail();};
-   pic.src='./pano/'+id+'.avif?v=8';
+   pic.src=url;
  }
  canvas.addEventListener('webglcontextlost',e=>{
     e.preventDefault();

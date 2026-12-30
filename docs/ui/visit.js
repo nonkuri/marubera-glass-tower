@@ -406,7 +406,7 @@
     };
     if(panActive){
       photo.hidden=true;
-      Panorama.load(id,deck?(stage.clientWidth<stage.clientHeight?[-132,-51,82]:[-132,-35,84]):targets[id],()=>{finish();setNote((matchMedia('(pointer: coarse)').matches||stage.clientWidth<535)?'指で見回す　／　＋で拡大':'ドラッグで見回す　／　ホイールで拡大',3000);},
+      Panorama.load(picture,deck?(stage.clientWidth<stage.clientHeight?[-132,-51,82]:[-132,-35,84]):targets[id],()=>{finish();setNote((matchMedia('(pointer: coarse)').matches||stage.clientWidth<535)?'指で見回す　／　＋で拡大':'ドラッグで見回す　／　ホイールで拡大',3000);},
          ()=>{if(ticket!==serial)return;panActive=false;Panorama.hide();plain(true);});
     }else plain();
     if(!stage.classList.contains('expanded')&&stage.getBoundingClientRect().top<-35)stage.scrollIntoView({block:'start'});
