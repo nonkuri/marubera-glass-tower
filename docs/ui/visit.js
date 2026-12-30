@@ -9,8 +9,9 @@
  const elevation=n=>(n<0?'−':n>0?'+':'')+Math.abs(n).toFixed(3)+' m';
  const portrait=id=>/^M8[1-9]$/.test(id);
  const gardenView=id=>id[0]==='M'&&+id.slice(1)>=55&&+id.slice(1)<=70;
- const updatedPlates=new Set(['D24','M01','M02','M03','M04','M15','M19','M22','M31','M36','M38','M39','M44','M45','M47','M48','M81','M82','M83','M85','M86','M87','M88','P01','P02','P03','P14','P15','P16']);
- const mediaQuery=id=>updatedPlates.has(id)?'?v=8&asset=c55c7ef1':['M24','M84'].includes(id)?'?v=8&asset=f4f02a12':'?v=8';
+ const guardViews=new Set(['M01','M02','M04','M15','M23','M81','P01','P02','P14']);
+ const updatedPlates=new Set(['D24','M03','M19','M22','M31','M36','M38','M39','M44','M45','M47','M48','M82','M83','M85','M86','M87','M88','P03','P15','P16']);
+ const mediaQuery=id=>guardViews.has(id)?'?v=8&asset=b1eca313':updatedPlates.has(id)?'?v=8&asset=c55c7ef1':['M24','M84'].includes(id)?'?v=8&asset=f4f02a12':'?v=8';
  const file=id=>(id[0]==='A'?'./floors/'+id+'.avif':id[0]==='P'?'./pano/'+id+'.avif':id[0]==='H'?'./plans/'+id+'.avif':'./gallery/'+id+'.avif')+mediaQuery(id);
  const type=id=>id[0]==='P'?'pano':id[0]==='H'?'plan':id==='A10'||(id[0]==='M'&&+id.slice(1)>=50&&+id.slice(1)<=54)?'cut':'still';
  const kind=id=>id[0]==='D'?'05':({pano:'03',plan:'04',cut:'02',still:'01'})[type(id)];
