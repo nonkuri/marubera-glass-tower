@@ -9,7 +9,8 @@
  const elevation=n=>(n<0?'−':n>0?'+':'')+Math.abs(n).toFixed(3)+' m';
  const portrait=id=>/^M8[1-9]$/.test(id);
  const gardenView=id=>id[0]==='M'&&+id.slice(1)>=55&&+id.slice(1)<=70;
- const file=id=>(id[0]==='A'?'./floors/'+id+'.avif':id[0]==='P'?'./pano/'+id+'.avif':id[0]==='H'?'./plans/'+id+'.avif':'./gallery/'+id+'.avif')+'?v=8';
+ const mediaQuery=id=>['M02','M24','M84','P02'].includes(id)?'?v=8&asset=f4f02a12':'?v=8';
+ const file=id=>(id[0]==='A'?'./floors/'+id+'.avif':id[0]==='P'?'./pano/'+id+'.avif':id[0]==='H'?'./plans/'+id+'.avif':'./gallery/'+id+'.avif')+mediaQuery(id);
  const type=id=>id[0]==='P'?'pano':id[0]==='H'?'plan':id==='A10'||(id[0]==='M'&&+id.slice(1)>=50&&+id.slice(1)<=54)?'cut':'still';
  const kind=id=>id[0]==='D'?'05':({pano:'03',plan:'04',cut:'02',still:'01'})[type(id)];
  const tag=id=>portrait(id)?'人物':id==='M70'?'平面':id[0]==='D'?'細部':id[0]==='A'?'分解':({pano:'360°',plan:'平面',cut:'断面',still:'眺め'})[type(id)];
@@ -98,7 +99,7 @@
  function card(id,lazy=false){
    const item=make('a',{href:'#'+id,className:'thumb',title:CARDS[id][0]});
    const im=make('img',{alt:'',decoding:'async',draggable:false,loading:lazy?'lazy':'eager'});
-   im.onerror=()=>{im.onerror=null;im.src=file(id);};im.src='./thumb/'+id+(lazy&&portrait(id)?'-face':'')+'.webp?v=8';
+   im.onerror=()=>{im.onerror=null;im.src=file(id);};im.src='./thumb/'+id+(lazy&&portrait(id)?'-face':'')+'.webp'+mediaQuery(id);
    item.append(im,make('span',{textContent:CARDS[id][0]}));item.dataset.aspect=type(id);item.dataset.id=id;
    if(lazy&&portrait(id))item.append(make('small',{textContent:CARDS[id][3]}));
    item.addEventListener('click',()=>{if($('sheet').open)$('sheet').close();});
@@ -149,7 +150,7 @@
        cell.title=goods?name+'　'+goodsNames[id]:name;
        cell.querySelector('span').textContent=goods?goodsNames[id]:name;
        cell.querySelector('small').textContent=goods?name:place;
-       cell.querySelector('img').src='./thumb/'+id+'-'+grid.dataset.view+'.webp?v=8';
+       cell.querySelector('img').src='./thumb/'+id+'-'+grid.dataset.view+'.webp'+mediaQuery(id);
      }
    }
    if(!$('sheet').open)$('sheet').showModal();
@@ -331,7 +332,7 @@
     }
     stage.dataset.study=deck?'deck':study;
     const detail=study!=='street';
-    const picture=detail?'./details/'+id+'-'+study+'.avif?v=8':file(id);
+    const picture=detail?'./details/'+id+'-'+study+'.avif'+mediaQuery(id):file(id);
     const label=deck?'銀貨橋をゆく客舟':detail?head+'の'+({full:'全身',face:'肖像',goods:'持ち物'}[study]):head;
     if(detail){
       $('desc').textContent=studioNotes[id][{full:0,face:1,goods:2}[study]];
@@ -342,7 +343,7 @@
       const key=card.dataset.id;
       if(!streetPortrait(key)){card.hidden=detail;continue;}
       card.href='#'+studyRoute(key,study);
-      const target='./thumb/'+key+(detail?'-'+study:'')+'.webp?v=8';
+      const target='./thumb/'+key+(detail?'-'+study:'')+'.webp'+mediaQuery(key);
       const im=card.querySelector('img');
       if(im.getAttribute('src')!==target)im.src=target;
       card.querySelector('span').textContent=study==='goods'?goodsNames[key]:CARDS[key][0];
